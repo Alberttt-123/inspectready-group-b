@@ -11,7 +11,7 @@
   "docker_build": "passed on ECS; standalone Profile health/profile save passed; evidence/cloud",
   "cloud_deployment": "passed: Helm revision 3 deployed, all five components Ready",
   "mysql_migration": "passed: one actual SQLite Profile record migrated and verified",
-  "hpa_dns": "not executed",
+  "hpa_dns": "HPA not executed; DNS and public HTTP passed (see dns_and_public_http)",
   "source_verification": {
     "official_refetch_rows": 19866,
     "matches_bundled_sha256": true
@@ -26,7 +26,6 @@
   "hpa": "not executed",
   "report": "14-page GroupB_Report_Draft.pdf; business evaluation and allocated responsibilities added; actual contribution confirmation and screenshots pending",
   "presentation": {
-    "page_id": "page_ebcbc1ea6e00819190a9136e9caad920",
     "slides": 14,
     "status": "saved; student review required"
   },

@@ -2,6 +2,8 @@
 
 BA3073 cloud Business Analytics Platform: retrospective restaurant inspection preparation and corrective-action insights.
 
+Public source submission: https://github.com/Alberttt-123/inspectready-group-b .
+
 ## Verified status
 
 Live classroom demo: http://inspectready.47.111.227.58.sslip.io/

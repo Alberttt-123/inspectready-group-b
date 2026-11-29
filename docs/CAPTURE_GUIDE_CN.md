@@ -95,6 +95,8 @@ Win+Shift+R；或开始菜单打开“截图工具”→录制→新建。框选
 
 ## GitHub源码提交
 
+公开源码：https://github.com/Alberttt-123/inspectready-group-b 。报告引用仓库链接和最终提交commit SHA。报告与录像通过课程指定渠道提交。
+
 公开仓库排除私钥、凭据、运行数据库、课程guideline PDF、成员学号、报告和录像。保留应用、前端、依赖、Dockerfile、Helm、迁移与验证脚本、测试、数据来源和复现说明。
 
 报告实现部分给仓库链接，附录证据索引再给一次，写上提交版本commit SHA。提交前用无痕窗口确认链接能打开，README和部署文件能找到。报告和录像走老师指定渠道，不必上传公开仓库。
