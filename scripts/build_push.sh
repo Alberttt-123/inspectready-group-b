@@ -10,7 +10,7 @@ fi
 TAG="${TAG:-0.1.0}"
 prefix="$REGISTRY"
 if [ -n "${IMAGE_NAMESPACE:-}" ]; then prefix="$prefix/$IMAGE_NAMESPACE"; fi
-for svc in profile dataset analysis; do
+for svc in profile dataset analysis actions; do
   args=(--build-arg "APP_SERVICE=$svc")
   for variable in PYTHON_IMAGE DEBIAN_MIRROR PIP_INDEX_URL; do
     if [ -n "${!variable:-}" ]; then args+=(--build-arg "$variable=${!variable}"); fi

@@ -3,6 +3,7 @@ images:
   profile: YOUR_REGISTRY.azurecr.io/inspectready-profile:0.1.0
   dataset: YOUR_REGISTRY.azurecr.io/inspectready-dataset:0.1.0
   analysis: YOUR_REGISTRY.azurecr.io/inspectready-analysis:0.1.0
+  actions: YOUR_REGISTRY/inspectready-actions:0.2.0
 imagePullSecret: acr-pull
 existingSecret: inspectready-secrets
 mysql:

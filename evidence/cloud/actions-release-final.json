@@ -1,0 +1,130 @@
+{
+  "captured_at": "2026-11-29T17:33:10.234324+00:00",
+  "helm": [
+    {
+      "name": "inspectready",
+      "namespace": "inspectready",
+      "revision": "5",
+      "updated": "2026-11-30 01:28:23.89541222 +0800 CST",
+      "status": "deployed",
+      "chart": "inspectready-0.1.0",
+      "app_version": "0.1.0"
+    }
+  ],
+  "deployments": [
+    {
+      "name": "inspectready-actions",
+      "ready_replicas": 1,
+      "images": [
+        "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-actions:0.2.1"
+      ]
+    },
+    {
+      "name": "inspectready-analysis",
+      "ready_replicas": 1,
+      "images": [
+        "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.2.0"
+      ]
+    },
+    {
+      "name": "inspectready-dataset",
+      "ready_replicas": 1,
+      "images": [
+        "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.2.0"
+      ]
+    },
+    {
+      "name": "inspectready-ingress",
+      "ready_replicas": 1,
+      "images": [
+        "public.ecr.aws/docker/library/traefik:v3.3.7"
+      ]
+    },
+    {
+      "name": "inspectready-profile",
+      "ready_replicas": 1,
+      "images": [
+        "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.2.0"
+      ]
+    }
+  ],
+  "database_ownership": [
+    {
+      "service": "profile",
+      "owned_database": "profile_db",
+      "own_access": true,
+      "other_databases": [
+        {
+          "database": "dataset_db",
+          "access_denied": true
+        },
+        {
+          "database": "analysis_db",
+          "access_denied": true
+        },
+        {
+          "database": "actions_db",
+          "access_denied": true
+        }
+      ]
+    },
+    {
+      "service": "dataset",
+      "owned_database": "dataset_db",
+      "own_access": true,
+      "other_databases": [
+        {
+          "database": "profile_db",
+          "access_denied": true
+        },
+        {
+          "database": "analysis_db",
+          "access_denied": true
+        },
+        {
+          "database": "actions_db",
+          "access_denied": true
+        }
+      ]
+    },
+    {
+      "service": "analysis",
+      "owned_database": "analysis_db",
+      "own_access": true,
+      "other_databases": [
+        {
+          "database": "profile_db",
+          "access_denied": true
+        },
+        {
+          "database": "dataset_db",
+          "access_denied": true
+        },
+        {
+          "database": "actions_db",
+          "access_denied": true
+        }
+      ]
+    },
+    {
+      "service": "actions",
+      "owned_database": "actions_db",
+      "own_access": true,
+      "other_databases": [
+        {
+          "database": "profile_db",
+          "access_denied": true
+        },
+        {
+          "database": "dataset_db",
+          "access_denied": true
+        },
+        {
+          "database": "analysis_db",
+          "access_denied": true
+        }
+      ]
+    }
+  ],
+  "bootstrap": true
+}

@@ -4,7 +4,7 @@ svc=os.environ['SERVICE'];own=os.environ['DB_NAME']
 args=dict(host=os.environ['DB_HOST'],user=os.environ['DB_USER'],passwd=os.environ['DB_PASSWORD'],charset='utf8mb4')
 c=MySQLdb.connect(db=own,**args);c.close()
 checks=[]
-for other in ['profile_db','dataset_db','analysis_db']:
+for other in ['profile_db','dataset_db','analysis_db','actions_db']:
  if other==own:continue
  try:
   c=MySQLdb.connect(db=other,**args);c.close()

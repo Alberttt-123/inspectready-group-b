@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "updated UI present",
+    "manual task created HTTP 201",
+    "report-linked task retrieved",
+    "other report isolated",
+    "invalid date rejected",
+    "task retained after Actions Pod replacement",
+    "failed suggestion request returned HTTP 502 without creating tasks",
+    "provider quota records excluded from task listing"
+  ],
+  "analysis_id": "0ded20bcdb084420a19dc747bcf45d52",
+  "task_id": "fa801759c6944a6080b4f3912c232035",
+  "provider_status": "DeepSeek official key authentication returned 401; generation not verified",
+  "release_revision": 5,
+  "task_persisted_after_actions_update": true,
+  "suggestion_request_http_status": 502,
+  "provider_error_visible": {
+    "error": "DeepSeek rejected the configured credentials."
+  },
+  "generation_creates_no_task": true,
+  "provider_usage_hidden_from_tasks": true
+}

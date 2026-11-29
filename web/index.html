@@ -1,7 +1,223 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InspectReady · Operations workspace</title><link rel="stylesheet" href="/assets/style.css"></head>
-<body><aside><div class="brand">▦ InspectReady</div><p>Inspection preparation<br>& corrective-action insights</p><nav><a href="#workspace">Analysis workspace</a><a href="#profile">Operator profile</a><a href="#report">Analytical report</a></nav><small>CHICAGO · RESTAURANTS<br>Historical evaluation · 2023–2025</small></aside><main id="workspace"><header><div><span class="eyebrow">OPERATIONS INTELLIGENCE</span><h1>Prepare where it matters.</h1><p>Turn inspection records into a focused preparation plan.</p></div><span class="badge">Retrospective case study</span></header>
-<div class="notice">Decision support for internal preparation. Scores describe inspection outcomes; they do not determine food safety. This teaching demo has one shared operator workspace.</div>
-<section class="workflow"><article><h2>1. Upload inspection records</h2><p>Official Chicago CSV · Restaurant / Canvass · 2023–2025</p><form id="upload"><input type="file" name="file" accept=".csv" required aria-label="Inspection CSV"><button>Upload & validate</button></form><p id="quality"></p></article><article><h2>2. Set your review budget</h2><label for="dataset">Dataset</label><select id="dataset"></select><label for="budget">Share of historical inspection events to prioritize</label><select id="budget"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option></select><button id="analyze">Run analysis</button></article></section>
-<p id="status" role="status" aria-live="polite">Ready to upload a dataset.</p><section id="results" hidden><div id="kpis" class="kpis"></div><div class="charts"><article><h2>Monthly observed failure rate</h2><p>All usable uploaded inspections; hover or focus on a bar for counts.</p><div class="chartscale"><span>Failure rate · 0–100%</span><span>Each bar = one month</span></div><div id="monthly" class="bars"></div><div class="chartdates"><span>Jan 2023</span><span>Jan 2024</span><span>Dec 2025</span></div></article><article><h2>Most recorded violation codes</h2><p>Historical findings only. Count of inspections mentioning each code.</p><div id="violations"></div></article></div><article><h2>Prioritized historical inspection events</h2><p>Top 100 at most. Multiple events may refer to the same establishment. Observed results are shown for retrospective verification.</p><div class="tablewrap"><table><thead><tr><th>Inspection</th><th>Date</th><th>Risk category</th><th>Estimated fail probability</th><th>Observed result</th></tr></thead><tbody id="ranking"></tbody></table></div></article><article id="report"><div class="reporthead"><h2>Analytical report</h2><button id="download">Download report JSON</button><button onclick="window.print()">Print report</button></div><div id="reportbody"></div><h3>Validation details</h3><pre id="metrics"></pre><p>Source: <a href="https://data.cityofchicago.org/d/4ijn-s7e5" target="_blank" rel="noopener">City of Chicago Food Inspections</a>. Uploaded data is stored in this workspace. No external AI API is used.</p></article></section>
-<article id="profile"><h2>Operator profile</h2><form id="profileform"><label>Name<input name="name" required maxlength="150"></label><label>Organization<input name="organization" maxlength="150"></label><label>Role<input name="role" maxlength="150"></label><button>Save profile</button></form></article><footer>InspectReady · Business Analytics Platform · Shared classroom demo</footer></main><script src="/assets/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InspectReady · Operations workspace</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <aside>
+    <div class="brand">▦ InspectReady</div>
+    <p>Inspection preparation<br>&amp; corrective-action insights</p>
+    <nav>
+      <a href="#workspace">Analysis workspace</a>
+      <a href="#actions">Corrective actions</a>
+      <a href="#profile">Operator profile</a>
+      <a href="#report">Analytical report</a>
+    </nav>
+    <small>CHICAGO · RESTAURANTS<br>Historical evaluation · 2023–2025</small>
+  </aside>
+
+  <main id="workspace">
+    <header>
+      <div>
+        <span class="eyebrow">OPERATIONS INTELLIGENCE</span>
+        <h1>Prepare where it matters.</h1>
+        <p>Turn inspection records into a focused preparation plan.</p>
+      </div>
+      <span class="badge">Retrospective case study</span>
+    </header>
+
+    <div class="notice">
+      Decision support for internal preparation. Scores describe inspection outcomes;
+      they do not determine food safety. This teaching demo has one shared operator workspace.
+    </div>
+
+    <section class="workflow">
+      <article>
+        <h2>1. Upload inspection records</h2>
+        <p>Official Chicago CSV · Restaurant / Canvass · 2023–2025</p>
+        <form id="upload">
+          <input type="file" name="file" accept=".csv" required aria-label="Inspection CSV">
+          <button type="submit">Upload &amp; validate</button>
+        </form>
+        <p id="quality"></p>
+      </article>
+
+      <article>
+        <h2>2. Set your review budget</h2>
+        <label for="dataset">Dataset</label>
+        <select id="dataset"></select>
+        <label for="budget">Share of historical inspection events to prioritize</label>
+        <select id="budget">
+          <option value="10">10%</option>
+          <option value="20" selected>20%</option>
+          <option value="30">30%</option>
+        </select>
+        <button id="analyze" type="button">Run analysis</button>
+      </article>
+    </section>
+
+    <article aria-labelledby="saved-report-title">
+      <h2 id="saved-report-title">Open a saved analysis</h2>
+      <label for="saved-report">Saved report</label>
+      <select id="saved-report">
+        <option value="">Select a report</option>
+      </select>
+      <button id="open-report" type="button" disabled>Open report</button>
+    </article>
+
+    <p id="status" role="status">Ready to upload a dataset.</p>
+
+    <section id="results" hidden>
+      <div id="kpis" class="kpis"></div>
+
+      <div class="charts">
+        <article>
+          <h2>Monthly observed failure rate</h2>
+          <p>All usable uploaded inspections; hover or focus on a bar for counts.</p>
+          <div class="chartscale">
+            <span>Failure rate · 0–100%</span>
+            <span>Each bar = one month</span>
+          </div>
+          <div id="monthly" class="bars"></div>
+          <div class="chartdates">
+            <span>Jan 2023</span><span>Jan 2024</span><span>Dec 2025</span>
+          </div>
+        </article>
+
+        <article>
+          <h2>Most recorded violation codes</h2>
+          <p>Historical findings only. Count of inspections mentioning each code.</p>
+          <div id="violations"></div>
+        </article>
+      </div>
+
+      <article>
+        <h2>Prioritized historical inspection events</h2>
+        <p>
+          Top 100 at most. Multiple events may refer to the same establishment.
+          Observed results are shown for retrospective verification.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Inspection</th><th>Date</th><th>Risk category</th>
+                <th>Estimated fail probability</th><th>Observed result</th>
+              </tr>
+            </thead>
+            <tbody id="ranking"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="report">
+        <div class="reporthead">
+          <h2>Analytical report</h2>
+          <button id="download" type="button">Download report JSON</button>
+          <button id="print-report" type="button">Print report</button>
+          <a class="report-action-link" href="#actions">Review corrective actions</a>
+        </div>
+        <div id="reportbody"></div>
+        <h3>Validation details</h3>
+        <pre id="metrics"></pre>
+        <p>
+          Source: <a href="https://data.cityofchicago.org/d/4ijn-s7e5"
+            target="_blank" rel="noopener">City of Chicago Food Inspections</a>.
+          Uploaded data is stored in this workspace. Analysis runs locally.
+          Generating suggestions sends selected report metrics to DeepSeek, not the uploaded CSV.
+        </p>
+      </article>
+    </section>
+
+    <article id="actions" aria-labelledby="actions-title">
+      <div class="reporthead">
+        <h2 id="actions-title">Corrective actions</h2>
+        <button id="action-generate" type="button" disabled>Generate suggestions</button>
+      </div>
+      <p id="action-report">Run an analysis or open a saved report to get started.</p>
+      <p class="action-demo-note">
+        <strong>AI-generated drafts.</strong> DeepSeek uses selected summary metrics
+        from the open report to draft suggestions. These are not verified site findings.
+        Review and edit each draft before saving.
+        A task is saved only when you select Create task.
+      </p>
+      <p id="action-draft-status" role="status">No suggestions to review yet.</p>
+      <div id="action-drafts" class="action-drafts"></div>
+
+      <form id="action-form" class="action-draft" hidden>
+        <fieldset id="action-form-fields">
+          <legend>Review task details</legend>
+          <label>
+            Title
+            <input name="title" required>
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="3" required></textarea>
+          </label>
+          <label>
+            Completion criteria
+            <textarea name="completion_criteria" rows="3" required></textarea>
+          </label>
+          <div class="action-fields">
+            <label>
+              Assignee
+              <input name="assignee" placeholder="e.g. Shift supervisor" required>
+            </label>
+            <label>
+              Due date
+              <input name="due_date" type="date" required>
+            </label>
+          </div>
+          <div class="action-buttons">
+            <button type="submit">Create task</button>
+            <button id="action-cancel" type="button" class="action-secondary">Cancel</button>
+          </div>
+        </fieldset>
+        <p id="action-feedback" class="action-feedback" role="status"></p>
+      </form>
+
+      <section class="action-saved" aria-labelledby="action-saved-title">
+        <div class="reporthead">
+          <h3 id="action-saved-title">Saved tasks</h3>
+          <button id="action-refresh" class="action-secondary" type="button" disabled>
+            Refresh tasks
+          </button>
+        </div>
+        <p id="action-status" role="status">Open a report to view its saved tasks.</p>
+        <div class="tablewrap">
+          <table aria-label="Saved corrective action tasks for the current report">
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Assignee</th>
+                <th scope="col">Due date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Completion criteria</th>
+              </tr>
+            </thead>
+            <tbody id="action-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+
+    <article id="profile">
+      <h2>Operator profile</h2>
+      <form id="profileform">
+        <label>Name<input name="name" required maxlength="150"></label>
+        <label>Organization<input name="organization" maxlength="150"></label>
+        <label>Role<input name="role" maxlength="150"></label>
+        <button type="submit">Save profile</button>
+      </form>
+    </article>
+
+    <footer>InspectReady · Business Analytics Platform · Shared classroom demo</footer>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -15,6 +15,10 @@ spec:
     - {{ if .Values.ingress.host }}host: {{ .Values.ingress.host | quote }}{{ end }}
       http:
         paths:
+          - path: /api/actions
+            pathType: Prefix
+            backend:
+              service: {name: "{{ .Release.Name }}-actions", port: {number: 8000}}
           - path: /api/datasets
             pathType: Prefix
             backend:

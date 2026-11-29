@@ -1,8 +1,9 @@
 # Alibaba Cloud ACR deployment; guideline specifies ACR without naming Azure.
 images:
-  profile: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0
-  dataset: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0
-  analysis: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0
+  profile: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.2.0
+  dataset: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.2.0
+  analysis: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.2.0
+  actions: crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-actions:0.2.1
 imagePullSecret: acr-pull
 mysql:
   image: public.ecr.aws/docker/library/mysql:8.4.7

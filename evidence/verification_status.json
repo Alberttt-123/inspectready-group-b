@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "tests": {
-    "passed": 7,
+    "passed": 12,
     "command": "python -m unittest discover -s tests -v"
   },
   "real_http": "passed: see http_smoke.json",
   "browser": "dashboard visible; budget changed 20% to 10%; model capture updated 21.0% to 11.3%",
-  "helm": "3.17.3 lint passed; rendered YAML parsed; 3 Deployments, 4 Services including MySQL",
+  "helm": "3.17.3 lint passed; four app Deployments, ingress Deployment, MySQL StatefulSet",
   "javascript": "node --check passed",
   "docker_build": "passed on ECS; standalone Profile health/profile save passed; evidence/cloud",
-  "cloud_deployment": "passed: Helm revision 3 deployed, all five components Ready",
+  "cloud_deployment": "Helm revision 5 deployed; four app Deployments plus ingress Ready; MySQL Ready; Actions DB Job completed",
   "mysql_migration": "passed: one actual SQLite Profile record migrated and verified",
   "hpa_dns": "HPA not executed; DNS and public HTTP passed (see dns_and_public_http)",
   "source_verification": {
@@ -17,16 +17,17 @@
     "matches_bundled_sha256": true
   },
   "helm_host_variant": "rendered with hostname and without imagePullSecret; YAML parsed",
-  "registry_push": "three service-specific images pushed to Alibaba ACR; not Azure (guideline does not explicitly name Azure)",
+  "registry_push": "four service-specific Alibaba ACR repos; original apps tag 0.2.0, Actions tag 0.2.1",
   "cloud_cleanup": "not requested; cluster enabled/active on upgraded 8 GiB instance",
-  "db_ownership": "passed: all service accounts denied other databases",
+  "db_ownership": "all four accounts verified: own DB permitted, other three denied",
   "pod_recovery": "passed: replacement Profile pod preserved data",
   "dns_and_public_http": "passed: http://inspectready.47.111.227.58.sslip.io/",
   "browser_public_qa": "native Edge dashboard and report observed and captured; in-app browser still blocked; independent public HTTP checks passed",
   "hpa": "not executed",
-  "report": "21-page GroupB_Report.pdf; 17 body pages; genuine screenshot groups, GitHub link and explicit contribution/AI statements; student review and actual member confirmation pending",
+  "report": "updated extension status and four-service architecture; final PDF layout validation tracked separately",
   "presentation": {
-    "slides": 14,
+    "page_id": "page_ebcbc1ea6e00819190a9136e9caad920",
+    "slides": 15,
     "status": "saved; student review required"
   },
   "numerical_reproduction": "Linux/local AUC/AP differ by <0.00002; reported precision and capture/confusion counts agree",
@@ -34,5 +35,15 @@
   "section": "1001",
   "screenshots": "nine user captures archived with hashes; ACR tag and narrow-window report additionally captured; report uses six technical/workflow groups",
   "backup_video": "not yet recorded; user requested report/screenshots first",
-  "docker_retry": "fresh standalone container returned HTTP 200 after bounded initialization retries; initial premature probe failed; temporary container removed"
+  "docker_retry": "fresh standalone container returned HTTP 200 after bounded initialization retries; initial premature probe failed; temporary container removed",
+  "baseline_date": "2026-11-29",
+  "actions_extension": {
+    "tasks": "passed: creation, report filter, date validation, retained after Actions Pod replacement",
+    "provider": "official DeepSeek rejected configured credentials; live generation unverified",
+    "evidence": [
+      "actions-cloud.json",
+      "cloud/actions-release-final.json"
+    ],
+    "quota": "40 attempts per UTC day persisted in DB; single worker/replica"
+  }
 }
