@@ -13,9 +13,11 @@
 | Domain access | http_smoke.json public hostname | Passed |
 | Integrated ML and validation | verified_analysis.json, tests/test_project.py | Executed, weak predictive performance disclosed |
 | HPA / node failover | optional manifest only | NOT executed |
-| Screenshots and backup video | Need actual capture in normal browser/terminal | Pending |
+| Screenshots and backup video | Six screenshot groups included in report; original captures retained privately | Screenshots collected; video pending |
 | Final report / presentation | PDF draft and saved presentation | Group B / section 1001 entered; student review pending |
 
-No claim of production authentication, TLS, multi-tenant isolation or high availability. Public hostname was blocked by the in-app browser, so browser QA is limited to earlier local testing plus real public HTTP tests. Do not fabricate screenshots or expand runtime evidence into untested claims.
+No claim of production authentication, TLS, multi-tenant isolation or high availability. Public hostname was blocked by the in-app browser. Subsequent native Edge captures confirm the deployed dashboard and generated report, alongside the real public HTTP tests. Do not fabricate screenshots or expand runtime evidence into untested claims.
 
 Report body <=25 pages excluding cover/references/appendix. Actual completed contribution and AI-use disclosure remain required. Group B / section 1001 and assigned responsibilities are recorded; responsibilities are not evidence of completed work. The report contains the supplied student IDs, which are excluded from the public source copy. See CAPTURE_GUIDE_CN.md for the six-figure evidence plan and short backup recording.
+
+Additional Docker verification: cloud/docker-capture-retry.log records a fresh standalone container and HTTP 200 after bounded startup retries. An earlier premature curl attempt failed; it is not represented as a passing health probe. The proof container was subsequently removed. Screenshots are supplied inside the report, not published as raw account-console captures.

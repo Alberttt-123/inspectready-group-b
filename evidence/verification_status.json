@@ -22,14 +22,17 @@
   "db_ownership": "passed: all service accounts denied other databases",
   "pod_recovery": "passed: replacement Profile pod preserved data",
   "dns_and_public_http": "passed: http://inspectready.47.111.227.58.sslip.io/",
-  "browser_public_qa": "in-app navigation blocked by client; public HTTP test passed; real screenshots remain pending",
+  "browser_public_qa": "native Edge dashboard and report observed and captured; in-app browser still blocked; independent public HTTP checks passed",
   "hpa": "not executed",
-  "report": "14-page GroupB_Report_Draft.pdf; business evaluation and allocated responsibilities added; actual contribution confirmation and screenshots pending",
+  "report": "21-page GroupB_Report.pdf; 17 body pages; genuine screenshot groups, GitHub link and explicit contribution/AI statements; student review and actual member confirmation pending",
   "presentation": {
     "slides": 14,
     "status": "saved; student review required"
   },
   "numerical_reproduction": "Linux/local AUC/AP differ by <0.00002; reported precision and capture/confusion counts agree",
   "group": "Group B",
-  "section": "1001"
+  "section": "1001",
+  "screenshots": "nine user captures archived with hashes; ACR tag and narrow-window report additionally captured; report uses six technical/workflow groups",
+  "backup_video": "not yet recorded; user requested report/screenshots first",
+  "docker_retry": "fresh standalone container returned HTTP 200 after bounded initialization retries; initial premature probe failed; temporary container removed"
 }

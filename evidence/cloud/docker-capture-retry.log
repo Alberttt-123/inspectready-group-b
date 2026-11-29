@@ -1,0 +1,7 @@
+Sun Nov 29 08:39:28 AM UTC 2026
+875e8db589181af7f22134ebafe3064e15b575533d5dd33a455783e37bc12be3
+name=inspectready-capture-proof image=inspectready-profile:0.1.0 status=Up 1 second ports=127.0.0.1:18081->8000/tcp
+{"service":"profile","status":"ok"}
+
+HTTP 200
+The temporary container remains available for the genuine browser screenshot.

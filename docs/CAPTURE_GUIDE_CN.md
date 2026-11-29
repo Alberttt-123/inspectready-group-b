@@ -66,10 +66,10 @@ docker ps -a --filter name=inspectready-capture
 ```bash
 docker run -d --name inspectready-capture --memory=192m --cpus=.3 -e SERVICE=profile -p 127.0.0.1:18081:8000 inspectready-profile:0.1.0
 docker ps --filter name=inspectready-capture
-curl -fsS http://127.0.0.1:18081/health
+for i in $(seq 1 30); do curl -fsS --max-time 3 http://127.0.0.1:18081/health && break; sleep 1; done
 ```
 
-刚启动连接失败时等几秒再curl。截图后仅清理这个临时容器：
+只有实际看到包含status=ok的JSON后才截成功图；若重试仍失败，先查看docker logs，不要把失败图当成成功。截图后仅清理这个临时容器：
 
 ```bash
 docker stop inspectready-capture
@@ -102,3 +102,5 @@ Win+Shift+R；或开始菜单打开“截图工具”→录制→新建。框选
 报告实现部分给仓库链接，附录证据索引再给一次，写上提交版本commit SHA。提交前用无痕窗口确认链接能打开，README和部署文件能找到。报告和录像走老师指定渠道，不必上传公开仓库。
 
 微软截图/录屏参考：https://support.microsoft.com/zh-cn/windows/apps/use-snipping-tool-to-capture-screenshots
+
+2026-11-29交付更新：用户已提供九张原始截图；报告选用六组必要证据，并补拍ACR版本页和清晰报告画面。原始截图本机留档，不上传公开GitHub。本次Docker独立重试已真实返回HTTP 200；备用录像尚未录制。

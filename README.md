@@ -15,7 +15,7 @@ Live classroom demo: http://inspectready.47.111.227.58.sslip.io/
 - Profile Pod replacement preserved its saved data. Domain resolution/access works. HPA and node failover were not tested.
 - Seven automated tests pass. Official CSV refetch matches bundled SHA-256 exactly.
 - The shared ECS was upgraded to nominal 8 GiB after resource pressure on 2 GiB. Existing IP-based website and AI assistant container were checked after reboot and remain responsive/healthy.
-- This is a shared operator teaching demo over HTTP. The in-app browser blocked the public hostname; public HTTP behavior is verified, while final browser screenshots and backup video remain to collect in a normal browser.
+- This is a shared operator teaching demo over HTTP. The in-app browser blocked the public hostname; public HTTP behavior was verified independently. Genuine Edge/console captures were subsequently collected and included in the report. The backup video remains to be recorded.
 
 ## Quick start (Windows or Linux)
 
@@ -81,7 +81,7 @@ Data: City of Chicago, *Food Inspections*, dataset 4ijn-s7e5, https://data.cityo
 
 Flask, pandas, NumPy, scikit-learn, requests, mysqlclient and Gunicorn are pinned in `requirements.txt`. Consult their documentation and licenses for adapted use. Kubernetes https://kubernetes.io/docs/ ; Helm https://helm.sh/docs/ ; Alibaba ACR https://www.alibabacloud.com/help/en/acr/ . Add APA-formatted references to the actual submission.
 
-Codex assisted source code, configuration, tests, technical documentation and numerical reproduction. No generative AI API is part of the platform. The automated report uses templates populated by executed results. Students must review the outputs, write their own business interpretation and critical evaluation, disclose AI assistance and completed contributions, and resolve the guideline's conflicting sections 7 and 9 on permitted AI use. This README is engineering documentation, not a final submission report.
+Codex assisted source code, configuration, tests, technical documentation and numerical reproduction. No generative AI API is part of the platform. The automated report uses templates populated by executed results. Students must review the outputs, write their own business interpretation and critical evaluation, disclose AI assistance and completed contributions, and ensure that their AI use matches the course policy. Section 7 explicitly permits report and slide generation by the take-home AI Learning Assistant; actual Codex assistance is disclosed here. This README is engineering documentation, not a final submission report.
 
 ## Assessment evidence and submission
 
