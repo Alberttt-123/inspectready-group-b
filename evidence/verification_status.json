@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "tests": {
+    "passed": 7,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "real_http": "passed: see http_smoke.json",
+  "browser": "dashboard visible; budget changed 20% to 10%; model capture updated 21.0% to 11.3%",
+  "helm": "3.17.3 lint passed; rendered YAML parsed; 3 Deployments, 4 Services including MySQL",
+  "javascript": "node --check passed",
+  "docker_build": "passed on ECS; standalone Profile health/profile save passed; evidence/cloud",
+  "cloud_deployment": "passed: Helm revision 3 deployed, all five components Ready",
+  "mysql_migration": "passed: one actual SQLite Profile record migrated and verified",
+  "hpa_dns": "not executed",
+  "source_verification": {
+    "official_refetch_rows": 19866,
+    "matches_bundled_sha256": true
+  },
+  "helm_host_variant": "rendered with hostname and without imagePullSecret; YAML parsed",
+  "registry_push": "three service-specific images pushed to Alibaba ACR; not Azure (guideline does not explicitly name Azure)",
+  "cloud_cleanup": "not requested; cluster enabled/active on upgraded 8 GiB instance",
+  "db_ownership": "passed: all service accounts denied other databases",
+  "pod_recovery": "passed: replacement Profile pod preserved data",
+  "dns_and_public_http": "passed: http://inspectready.47.111.227.58.sslip.io/",
+  "browser_public_qa": "in-app navigation blocked by client; public HTTP test passed; real screenshots remain pending",
+  "hpa": "not executed",
+  "report": "14-page GroupB_Report_Draft.pdf; business evaluation and allocated responsibilities added; actual contribution confirmation and screenshots pending",
+  "presentation": {
+    "page_id": "page_ebcbc1ea6e00819190a9136e9caad920",
+    "slides": 14,
+    "status": "saved; student review required"
+  },
+  "numerical_reproduction": "Linux/local AUC/AP differ by <0.00002; reported precision and capture/confusion counts agree",
+  "group": "Group B",
+  "section": "1001"
+}

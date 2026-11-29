@@ -1,0 +1,1 @@
+inspectready-profile-check inspectready-profile:0.1.0 Up 1 second 127.0.0.1:18081->8000/tcp

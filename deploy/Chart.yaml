@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inspectready
+description: Three application microservices and a single MySQL instance for BA3073
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

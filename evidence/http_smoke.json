@@ -1,0 +1,53 @@
+{
+  "base_url": "http://inspectready.47.111.227.58.sslip.io",
+  "checks": [
+    {
+      "check": "frontend",
+      "status": 200
+    },
+    {
+      "check": "profile save",
+      "status": 200
+    },
+    {
+      "check": "CSV upload",
+      "status": 201
+    },
+    {
+      "check": "analysis",
+      "status": 201
+    },
+    {
+      "check": "saved report",
+      "status": 200
+    },
+    {
+      "check": "internal rows protected",
+      "status": 403
+    }
+  ],
+  "analysis_id": "3043079afac8494392a1995605cac75e",
+  "metrics": {
+    "average_precision": 0.2444169957816765,
+    "budget_percent": 20,
+    "budget_records": 1193,
+    "confusion_matrix_tn_fp_fn_tp": [
+      1651,
+      2925,
+      434,
+      951
+    ],
+    "f1": 0.3615282265728949,
+    "model_fail_capture": 0.21010830324909746,
+    "precision": 0.2453560371517028,
+    "random_expected_fail_capture": 0.20013420567018955,
+    "recall": 0.6866425992779783,
+    "risk_baseline_fail_capture": 0.18700361010830324,
+    "roc_auc": 0.5220167693317512,
+    "test_fail_prevalence": 0.2323435665156853,
+    "test_rows": 5961,
+    "threshold_selected_on_2024": 0.2,
+    "train_rows": 5009,
+    "validation_rows": 6030
+  }
+}

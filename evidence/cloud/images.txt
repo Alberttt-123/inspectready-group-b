@@ -1,0 +1,9 @@
+crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0 sha256:fec9a77dc6a326013b2d9f7cd9fef02dfa50a1a5e59a849fa8cd410f6a21489f fec9a77dc6a3
+crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0 sha256:c3cb97f0b5388926091c1a9c8cdae927ff27d5ee70a4bfaac7c19acaa60424a0 c3cb97f0b538
+crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0 sha256:cc92eae1af021193bd3ef733b83f3818ba5274fb1e2e98af15ffff41113959cf cc92eae1af02
+inspectready-profile:0.1.0 sha256:022b17356ed9c6f6ac4d3c7872b106e10bf58f6aa933961f9c04c74e19b3cf86 022b17356ed9
+public.ecr.aws/docker/library/python:3.11-slim-bookworm sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 ef56ae98435c
+crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/ai_learning_assistant:<none> sha256:209d58f100d91ba5906820cae6817e1df3477d304f908dcee2c9b6a049fd648b 209d58f100d9
+public.ecr.aws/docker/library/mysql:8.4.7 sha256:0426ec38c7a10aa45ba383887df7878f74ee70e2fd589c7b69207f3577901903 0426ec38c7a1
+public.ecr.aws/docker/library/traefik:v3.3.7 sha256:2cd5cc75530c8d07ae0587c743d23eb30cae2436d07017a5ff78498b1a43d09f 2cd5cc75530c
+registry.cn-hangzhou.aliyuncs.com/rancher/mirrored-pause:3.6 sha256:d601c838de4d22c248d49c050e0a1edcc30dbd9c490759c20b0da0fbd7cb934a d601c838de4d

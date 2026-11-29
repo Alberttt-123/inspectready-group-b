@@ -1,0 +1,85 @@
+{{- if .Values.controller.enabled }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}-ingress
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}-ingress
+rules:
+  - apiGroups: [""]
+    resources: [services, endpoints, secrets]
+    verbs: [get, list, watch]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses/status]
+    verbs: [update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}-ingress
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: "{{ .Release.Name }}-ingress"}
+subjects:
+  - {kind: ServiceAccount, name: "{{ .Release.Name }}-ingress", namespace: {{ .Release.Namespace }}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-ingress
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: "{{ .Release.Name }}-ingress"}
+  template:
+    metadata:
+      labels: {app: "{{ .Release.Name }}-ingress"}
+    spec:
+      serviceAccountName: {{ .Release.Name }}-ingress
+      containers:
+        - name: traefik
+          image: {{ .Values.controller.image | quote }}
+          imagePullPolicy: IfNotPresent
+          args:
+            - --entrypoints.web.address=:8000
+            - --entrypoints.web.transport.respondingtimeouts.readtimeout=180s
+            - --entrypoints.web.transport.respondingtimeouts.writetimeout=180s
+            - --providers.kubernetesingress=true
+            - --providers.kubernetesingress.disableclusterscoperesources=true
+            - --providers.kubernetesingress.namespaces={{ .Release.Namespace }}
+            - --providers.kubernetesingress.ingressclass={{ .Values.ingress.className }}
+            - --ping=true
+            - --ping.entrypoint=web
+          ports: [{containerPort: 8000}]
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 200m, memory: 256Mi}
+          startupProbe:
+            httpGet: {path: /ping, port: 8000}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            httpGet: {path: /ping, port: 8000}
+          livenessProbe:
+            httpGet: {path: /ping, port: 8000}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-ingress
+spec:
+  selector: {app: "{{ .Release.Name }}-ingress"}
+  ports: [{port: 8000, targetPort: 8000}]
+{{- end }}

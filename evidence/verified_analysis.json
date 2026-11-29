@@ -1,0 +1,1277 @@
+{
+  "quality": {
+    "input_rows": 19866,
+    "usable_rows": 17000,
+    "excluded_or_duplicate_rows": 2866
+  },
+  "metrics": {
+    "threshold_selected_on_2024": 0.2,
+    "precision": 0.2453560371517028,
+    "recall": 0.6866425992779783,
+    "f1": 0.3615282265728949,
+    "roc_auc": 0.5220013064552775,
+    "average_precision": 0.244410986614296,
+    "test_fail_prevalence": 0.2323435665156853,
+    "confusion_matrix_tn_fp_fn_tp": [
+      1651,
+      2925,
+      434,
+      951
+    ],
+    "budget_percent": 20,
+    "budget_records": 1193,
+    "model_fail_capture": 0.21010830324909746,
+    "risk_baseline_fail_capture": 0.18700361010830324,
+    "random_expected_fail_capture": 0.20013420567018955,
+    "train_rows": 5009,
+    "validation_rows": 6030,
+    "test_rows": 5961
+  },
+  "monthly": [
+    {
+      "month": "2023-01",
+      "inspections": 418,
+      "failures": 93
+    },
+    {
+      "month": "2023-02",
+      "inspections": 304,
+      "failures": 80
+    },
+    {
+      "month": "2023-03",
+      "inspections": 482,
+      "failures": 123
+    },
+    {
+      "month": "2023-04",
+      "inspections": 496,
+      "failures": 141
+    },
+    {
+      "month": "2023-05",
+      "inspections": 365,
+      "failures": 94
+    },
+    {
+      "month": "2023-06",
+      "inspections": 412,
+      "failures": 129
+    },
+    {
+      "month": "2023-07",
+      "inspections": 308,
+      "failures": 82
+    },
+    {
+      "month": "2023-08",
+      "inspections": 479,
+      "failures": 166
+    },
+    {
+      "month": "2023-09",
+      "inspections": 341,
+      "failures": 109
+    },
+    {
+      "month": "2023-10",
+      "inspections": 528,
+      "failures": 156
+    },
+    {
+      "month": "2023-11",
+      "inspections": 439,
+      "failures": 131
+    },
+    {
+      "month": "2023-12",
+      "inspections": 437,
+      "failures": 83
+    },
+    {
+      "month": "2024-01",
+      "inspections": 496,
+      "failures": 124
+    },
+    {
+      "month": "2024-02",
+      "inspections": 396,
+      "failures": 105
+    },
+    {
+      "month": "2024-03",
+      "inspections": 469,
+      "failures": 124
+    },
+    {
+      "month": "2024-04",
+      "inspections": 619,
+      "failures": 153
+    },
+    {
+      "month": "2024-05",
+      "inspections": 590,
+      "failures": 138
+    },
+    {
+      "month": "2024-06",
+      "inspections": 376,
+      "failures": 97
+    },
+    {
+      "month": "2024-07",
+      "inspections": 567,
+      "failures": 129
+    },
+    {
+      "month": "2024-08",
+      "inspections": 501,
+      "failures": 121
+    },
+    {
+      "month": "2024-09",
+      "inspections": 397,
+      "failures": 92
+    },
+    {
+      "month": "2024-10",
+      "inspections": 617,
+      "failures": 153
+    },
+    {
+      "month": "2024-11",
+      "inspections": 444,
+      "failures": 84
+    },
+    {
+      "month": "2024-12",
+      "inspections": 558,
+      "failures": 101
+    },
+    {
+      "month": "2025-01",
+      "inspections": 622,
+      "failures": 141
+    },
+    {
+      "month": "2025-02",
+      "inspections": 470,
+      "failures": 111
+    },
+    {
+      "month": "2025-03",
+      "inspections": 676,
+      "failures": 132
+    },
+    {
+      "month": "2025-04",
+      "inspections": 640,
+      "failures": 136
+    },
+    {
+      "month": "2025-05",
+      "inspections": 547,
+      "failures": 144
+    },
+    {
+      "month": "2025-06",
+      "inspections": 476,
+      "failures": 113
+    },
+    {
+      "month": "2025-07",
+      "inspections": 510,
+      "failures": 120
+    },
+    {
+      "month": "2025-08",
+      "inspections": 389,
+      "failures": 116
+    },
+    {
+      "month": "2025-09",
+      "inspections": 292,
+      "failures": 76
+    },
+    {
+      "month": "2025-10",
+      "inspections": 462,
+      "failures": 113
+    },
+    {
+      "month": "2025-11",
+      "inspections": 427,
+      "failures": 98
+    },
+    {
+      "month": "2025-12",
+      "inspections": 450,
+      "failures": 85
+    }
+  ],
+  "violations": [
+    {
+      "code": "55",
+      "description": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+      "inspections": 8763
+    },
+    {
+      "code": "47",
+      "description": "FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRUCTED & USED",
+      "inspections": 5305
+    },
+    {
+      "code": "49",
+      "description": "NON-FOOD/FOOD CONTACT SURFACES CLEAN",
+      "inspections": 4974
+    },
+    {
+      "code": "51",
+      "description": "PLUMBING INSTALLED; PROPER BACKFLOW DEVICES",
+      "inspections": 3581
+    },
+    {
+      "code": "10",
+      "description": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+      "inspections": 3318
+    },
+    {
+      "code": "58",
+      "description": "ALLERGEN TRAINING AS REQUIRED",
+      "inspections": 3316
+    },
+    {
+      "code": "56",
+      "description": "ADEQUATE VENTILATION & LIGHTING; DESIGNATED AREAS USED",
+      "inspections": 3238
+    },
+    {
+      "code": "38",
+      "description": "INSECTS, RODENTS, & ANIMALS NOT PRESENT",
+      "inspections": 2916
+    },
+    {
+      "code": "37",
+      "description": "FOOD PROPERLY LABELED; ORIGINAL CONTAINER",
+      "inspections": 2427
+    },
+    {
+      "code": "57",
+      "description": "ALL FOOD EMPLOYEES HAVE FOOD HANDLER TRAINING",
+      "inspections": 2412
+    }
+  ],
+  "ranking": [
+    {
+      "inspection_id": "2619630",
+      "license": "2405951",
+      "date": "2025-06-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7495,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2621707",
+      "license": "1820972",
+      "date": "2025-08-05",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.7419,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2622605",
+      "license": "2278359",
+      "date": "2025-08-21",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.7419,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2615074",
+      "license": "3001993",
+      "date": "2025-04-03",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7366,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2615279",
+      "license": "2738647",
+      "date": "2025-04-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7366,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2616285",
+      "license": "2647353",
+      "date": "2025-04-23",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7366,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2622417",
+      "license": "2109876",
+      "date": "2025-08-19",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.7328,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2622560",
+      "license": "2928908",
+      "date": "2025-08-20",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.7328,
+      "observed_result": "Fail",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2623050",
+      "license": "2452091",
+      "date": "2025-08-28",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.7328,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2619102",
+      "license": "2786130",
+      "date": "2025-06-12",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7314,
+      "observed_result": "Fail",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2623462",
+      "license": "2452423",
+      "date": "2025-09-09",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7268,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625372",
+      "license": "34396",
+      "date": "2025-10-15",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7262,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2619275",
+      "license": "2997356",
+      "date": "2025-06-17",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.7225,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2619022",
+      "license": "2867804",
+      "date": "2025-06-11",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7063,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2619829",
+      "license": "67086",
+      "date": "2025-06-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7063,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2619860",
+      "license": "2405944",
+      "date": "2025-06-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.7063,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2620162",
+      "license": "3011241",
+      "date": "2025-07-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6983,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625476",
+      "license": "2368745",
+      "date": "2025-10-16",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6977,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625554",
+      "license": "1477112",
+      "date": "2025-10-17",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6977,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2617310",
+      "license": "2983307",
+      "date": "2025-05-12",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6955,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2627682",
+      "license": "2717613",
+      "date": "2025-11-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6932,
+      "observed_result": "Pass",
+      "prior_count": 3,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2615046",
+      "license": "1741003",
+      "date": "2025-04-03",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6921,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2615446",
+      "license": "3543",
+      "date": "2025-04-09",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6921,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2615760",
+      "license": "2840057",
+      "date": "2025-04-14",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6921,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2612375",
+      "license": "2971935",
+      "date": "2025-02-19",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6891,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625341",
+      "license": "2712762",
+      "date": "2025-10-15",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6877,
+      "observed_result": "Fail",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625832",
+      "license": "28481",
+      "date": "2025-10-23",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6877,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625006",
+      "license": "2636936",
+      "date": "2025-10-08",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6795,
+      "observed_result": "Pass",
+      "prior_count": 3,
+      "prior_fail_rate": 0.3333
+    },
+    {
+      "inspection_id": "2620124",
+      "license": "2002643",
+      "date": "2025-07-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6781,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2627659",
+      "license": "1620284",
+      "date": "2025-11-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6765,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2615984",
+      "license": "2437926",
+      "date": "2025-04-17",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6755,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2616367",
+      "license": "2147319",
+      "date": "2025-04-24",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6755,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2627617",
+      "license": "60020",
+      "date": "2025-11-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6753,
+      "observed_result": "Pass",
+      "prior_count": 3,
+      "prior_fail_rate": 0.3333
+    },
+    {
+      "inspection_id": "2616998",
+      "license": "1620442",
+      "date": "2025-05-06",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6752,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2617287",
+      "license": "2125103",
+      "date": "2025-05-12",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6752,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2617335",
+      "license": "1969095",
+      "date": "2025-05-13",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6752,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2613189",
+      "license": "2951703",
+      "date": "2025-03-05",
+      "risk": "Risk 1 (High)",
+      "probability": 0.675,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2613736",
+      "license": "2952607",
+      "date": "2025-03-13",
+      "risk": "Risk 1 (High)",
+      "probability": 0.675,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2621602",
+      "license": "2560757",
+      "date": "2025-08-01",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6739,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2611814",
+      "license": "2069782",
+      "date": "2025-02-05",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6686,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2621025",
+      "license": "2835141",
+      "date": "2025-07-22",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6682,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2615253",
+      "license": "1577283",
+      "date": "2025-04-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6651,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2615892",
+      "license": "17434",
+      "date": "2025-04-16",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6651,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2613355",
+      "license": "2578472",
+      "date": "2025-03-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6646,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2615544",
+      "license": "2993030",
+      "date": "2025-04-10",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6578,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2620567",
+      "license": "2548783",
+      "date": "2025-07-15",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6577,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2613338",
+      "license": "2373618",
+      "date": "2025-03-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6541,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2614811",
+      "license": "1846595",
+      "date": "2025-03-31",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6541,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2622158",
+      "license": "2368796",
+      "date": "2025-08-13",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6534,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2619401",
+      "license": "60383",
+      "date": "2025-06-18",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6518,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2620454",
+      "license": "2636936",
+      "date": "2025-07-11",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6504,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2610066",
+      "license": "2966233",
+      "date": "2025-01-06",
+      "risk": "Risk 1 (High)",
+      "probability": 0.65,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2610186",
+      "license": "2956284",
+      "date": "2025-01-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.65,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2610423",
+      "license": "2956900",
+      "date": "2025-01-13",
+      "risk": "Risk 1 (High)",
+      "probability": 0.65,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2620199",
+      "license": "2698566",
+      "date": "2025-07-08",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6491,
+      "observed_result": "Pass",
+      "prior_count": 3,
+      "prior_fail_rate": 0.3333
+    },
+    {
+      "inspection_id": "2617901",
+      "license": "2615910",
+      "date": "2025-05-21",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6474,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2621752",
+      "license": "1800476",
+      "date": "2025-08-05",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6451,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2619780",
+      "license": "2966618",
+      "date": "2025-06-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.644,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2613520",
+      "license": "1969513",
+      "date": "2025-03-11",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6438,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2613533",
+      "license": "1817678",
+      "date": "2025-03-11",
+      "risk": "Risk 2 (Medium)",
+      "probability": 0.6438,
+      "observed_result": "Fail",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2612832",
+      "license": "2289163",
+      "date": "2025-02-26",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6405,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2612924",
+      "license": "2293179",
+      "date": "2025-02-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6405,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2611173",
+      "license": "6010",
+      "date": "2025-01-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6393,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2611276",
+      "license": "2901307",
+      "date": "2025-01-28",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6393,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2623522",
+      "license": "3016056",
+      "date": "2025-09-09",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6386,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2618872",
+      "license": "2812688",
+      "date": "2025-06-09",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6331,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2620070",
+      "license": "2289197",
+      "date": "2025-07-03",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6327,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2617258",
+      "license": "2299323",
+      "date": "2025-05-12",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6296,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2617865",
+      "license": "2923744",
+      "date": "2025-05-21",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6296,
+      "observed_result": "Fail",
+      "prior_count": 1,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2611432",
+      "license": "2594810",
+      "date": "2025-01-30",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6283,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2611444",
+      "license": "2717613",
+      "date": "2025-01-30",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6283,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2615461",
+      "license": "2952047",
+      "date": "2025-04-09",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6283,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2621984",
+      "license": "2943431",
+      "date": "2025-08-08",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6283,
+      "observed_result": "Pass",
+      "prior_count": 1,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2624044",
+      "license": "1909035",
+      "date": "2025-09-18",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6276,
+      "observed_result": "Fail",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2624608",
+      "license": "2304669",
+      "date": "2025-09-30",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6276,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 1,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2613144",
+      "license": "2863378",
+      "date": "2025-03-05",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2613388",
+      "license": "2657788",
+      "date": "2025-03-07",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Fail",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614340",
+      "license": "2622208",
+      "date": "2025-03-24",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614358",
+      "license": "37407",
+      "date": "2025-03-24",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614406",
+      "license": "60020",
+      "date": "2025-03-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614447",
+      "license": "2278374",
+      "date": "2025-03-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614456",
+      "license": "2411894",
+      "date": "2025-03-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614643",
+      "license": "2813533",
+      "date": "2025-03-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Fail",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614658",
+      "license": "2698332",
+      "date": "2025-03-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614699",
+      "license": "2476448",
+      "date": "2025-03-28",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614713",
+      "license": "1304983",
+      "date": "2025-03-28",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614728",
+      "license": "2113336",
+      "date": "2025-03-28",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2614765",
+      "license": "2863460",
+      "date": "2025-03-31",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6255,
+      "observed_result": "Fail",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2618441",
+      "license": "2851204",
+      "date": "2025-06-02",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6232,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2619017",
+      "license": "1488400",
+      "date": "2025-06-11",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6232,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2619824",
+      "license": "833",
+      "date": "2025-06-27",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6232,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.5
+    },
+    {
+      "inspection_id": "2619680",
+      "license": "2621361",
+      "date": "2025-06-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6221,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2619731",
+      "license": "2506150",
+      "date": "2025-06-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6221,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2620025",
+      "license": "2845700",
+      "date": "2025-07-02",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6217,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2617227",
+      "license": "2808271",
+      "date": "2025-05-09",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6186,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2617595",
+      "license": "2708729",
+      "date": "2025-05-15",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6186,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2617826",
+      "license": "2060138",
+      "date": "2025-05-21",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6186,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 1.0
+    },
+    {
+      "inspection_id": "2623936",
+      "license": "2555780",
+      "date": "2025-09-17",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6166,
+      "observed_result": "Pass",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2624432",
+      "license": "1927736",
+      "date": "2025-09-25",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6166,
+      "observed_result": "Pass w/ Conditions",
+      "prior_count": 2,
+      "prior_fail_rate": 0.0
+    },
+    {
+      "inspection_id": "2625416",
+      "license": "2943846",
+      "date": "2025-10-16",
+      "risk": "Risk 1 (High)",
+      "probability": 0.6159,
+      "observed_result": "Pass",
+      "prior_count": 0,
+      "prior_fail_rate": 0.0
+    }
+  ],
+  "failure_example": {
+    "inspection_id": "2609919",
+    "observed_result": "Fail",
+    "explanation": "Model predicted below threshold despite observed failure."
+  },
+  "report": {
+    "findings": "The uploaded data contains 17000 usable inspections. On 5961 held-out 2025 inspections, selecting 20% of inspection events captures 21.0% of failures; the official-risk comparator captures 18.7%. ROC AUC is 0.522. These are retrospective results, not evidence of causal business improvement.",
+    "business_meaning": "Use ranking as one input to schedule internal preparation; use observed violation-code counts to focus staff review. Compare captured failures at the same review budget before choosing a prioritization policy. An operator must interpret code descriptions in the official documentation.",
+    "limitations": "Chronological retrospective evaluation of inspected restaurants only; inspection selection bias, incomplete pre-2023 history, geographic transfer limits and a single-node deployment remain. Probabilities are uncalibrated. Ranking counts inspection events, not unique stores. Prior outcomes become available after each historical date; actual publication delays are not modeled. This is not a food-safety determination.",
+    "method": "2023 train / 2024 threshold validation / 2025 test. Logistic regression using risk, ZIP, month and strictly prior-date inspection history. Current results and violation text are excluded from predictors."
+  }
+}

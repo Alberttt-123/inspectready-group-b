@@ -1,0 +1,1 @@
+{"service": "profile", "owned_database": "profile_db", "own_access": true, "other_databases": [{"database": "dataset_db", "access_denied": true}, {"database": "analysis_db", "access_denied": true}]}

@@ -1,0 +1,12 @@
+data
+runtime
+evidence
+tests
+*.pdf
+.git
+.env
+secrets
+
+.tools/
+.venv/
+output/

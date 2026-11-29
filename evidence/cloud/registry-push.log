@@ -1,0 +1,625 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  107.5kB
+
+Step 1/23 : ARG PYTHON_IMAGE=python:3.11-slim-bookworm
+Step 2/23 : FROM ${PYTHON_IMAGE} AS build
+ ---> ef56ae98435c
+Step 3/23 : ARG DEBIAN_MIRROR=https://deb.debian.org
+ ---> Using cache
+ ---> f4060371e0e4
+Step 4/23 : RUN sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update && apt-get install -y --no-install-recommends build-essential default-libmysqlclient-dev pkg-config && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> c37e6dc5f787
+Step 5/23 : WORKDIR /build
+ ---> Using cache
+ ---> 2e18a3ba09d0
+Step 6/23 : COPY requirements.txt .
+ ---> Using cache
+ ---> 7af22fc29a72
+Step 7/23 : ARG PIP_INDEX_URL=https://pypi.org/simple
+ ---> Using cache
+ ---> 1e26f35c25c4
+Step 8/23 : RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+ ---> Using cache
+ ---> 50034b37d5d3
+Step 9/23 : FROM ${PYTHON_IMAGE}
+ ---> ef56ae98435c
+Step 10/23 : ARG DEBIAN_MIRROR=https://deb.debian.org
+ ---> Using cache
+ ---> f4060371e0e4
+Step 11/23 : RUN sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update && apt-get install -y --no-install-recommends libmariadb3 && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --create-home app
+ ---> Using cache
+ ---> cbcaec5076a5
+Step 12/23 : WORKDIR /workspace
+ ---> Using cache
+ ---> 5a587c853dd4
+Step 13/23 : COPY --from=build /wheels /wheels
+ ---> Using cache
+ ---> 7f81517193f4
+Step 14/23 : RUN pip install --no-index --no-cache-dir /wheels/* && rm -rf /wheels
+ ---> Using cache
+ ---> 283dfdeae9f3
+Step 15/23 : COPY app app
+ ---> Using cache
+ ---> f9fcac5a423a
+Step 16/23 : COPY web web
+ ---> Using cache
+ ---> 51ad87b20f8c
+Step 17/23 : RUN mkdir runtime && chown app:app runtime
+ ---> Using cache
+ ---> 29ce1d98ceb6
+Step 18/23 : USER app
+ ---> Using cache
+ ---> 5bb9e59a99b6
+Step 19/23 : ENV PORT=8000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ ---> Using cache
+ ---> e48cca66d04a
+Step 20/23 : ARG APP_SERVICE=profile
+ ---> Running in 79f675a76a96
+ ---> Removed intermediate container 79f675a76a96
+ ---> b18bc0520f7c
+Step 21/23 : ENV SERVICE=${APP_SERVICE}
+ ---> Running in a36e8aa114d2
+ ---> Removed intermediate container a36e8aa114d2
+ ---> c143dfa7f74e
+Step 22/23 : EXPOSE 8000
+ ---> Running in 5318f872bf82
+ ---> Removed intermediate container 5318f872bf82
+ ---> f4e76020b8b9
+Step 23/23 : CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 1 --timeout 180 'app.server:create_app()'"]
+ ---> Running in 23a57d8d319d
+ ---> Removed intermediate container 23a57d8d319d
+ ---> cc92eae1af02
+Successfully built cc92eae1af02
+Successfully tagged crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0
+The push refers to repository [crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile]
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+8d82ec0e4d81: Waiting
+8236ed7b5746: Waiting
+968292352b71: Waiting
+18915d37c41d: Waiting
+9636b28553ca: Waiting
+041365f923d6: Waiting
+4172d732b733: Waiting
+18915d37c41d: Pushed
+4172d732b733: Pushed
+59a6a90812a2: Pushed
+ab3a2762ba6f: Pushed
+968292352b71: Pushed
+5947ce226413: Pushed
+8d82ec0e4d81: Pushed
+9636b28553ca: Pushed
+b1dd3d113aab: Pushed
+041365f923d6: Pushed
+8236ed7b5746: Pushed
+0.1.0: digest: sha256:cc92eae1af021193bd3ef733b83f3818ba5274fb1e2e98af15ffff41113959cf size: 2714
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  107.5kB
+
+Step 1/23 : ARG PYTHON_IMAGE=python:3.11-slim-bookworm
+Step 2/23 : FROM ${PYTHON_IMAGE} AS build
+ ---> ef56ae98435c
+Step 3/23 : ARG DEBIAN_MIRROR=https://deb.debian.org
+ ---> Using cache
+ ---> f4060371e0e4
+Step 4/23 : RUN sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update && apt-get install -y --no-install-recommends build-essential default-libmysqlclient-dev pkg-config && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> c37e6dc5f787
+Step 5/23 : WORKDIR /build
+ ---> Using cache
+ ---> 2e18a3ba09d0
+Step 6/23 : COPY requirements.txt .
+ ---> Using cache
+ ---> 7af22fc29a72
+Step 7/23 : ARG PIP_INDEX_URL=https://pypi.org/simple
+ ---> Using cache
+ ---> 1e26f35c25c4
+Step 8/23 : RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+ ---> Using cache
+ ---> 50034b37d5d3
+Step 9/23 : FROM ${PYTHON_IMAGE}
+ ---> ef56ae98435c
+Step 10/23 : ARG DEBIAN_MIRROR=https://deb.debian.org
+ ---> Using cache
+ ---> f4060371e0e4
+Step 11/23 : RUN sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update && apt-get install -y --no-install-recommends libmariadb3 && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --create-home app
+ ---> Using cache
+ ---> cbcaec5076a5
+Step 12/23 : WORKDIR /workspace
+ ---> Using cache
+ ---> 5a587c853dd4
+Step 13/23 : COPY --from=build /wheels /wheels
+ ---> Using cache
+ ---> 7f81517193f4
+Step 14/23 : RUN pip install --no-index --no-cache-dir /wheels/* && rm -rf /wheels
+ ---> Using cache
+ ---> 283dfdeae9f3
+Step 15/23 : COPY app app
+ ---> Using cache
+ ---> f9fcac5a423a
+Step 16/23 : COPY web web
+ ---> Using cache
+ ---> 51ad87b20f8c
+Step 17/23 : RUN mkdir runtime && chown app:app runtime
+ ---> Using cache
+ ---> 29ce1d98ceb6
+Step 18/23 : USER app
+ ---> Using cache
+ ---> 5bb9e59a99b6
+Step 19/23 : ENV PORT=8000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ ---> Using cache
+ ---> e48cca66d04a
+Step 20/23 : ARG APP_SERVICE=profile
+ ---> Using cache
+ ---> b18bc0520f7c
+Step 21/23 : ENV SERVICE=${APP_SERVICE}
+ ---> Running in 62fcf03d8feb
+ ---> Removed intermediate container 62fcf03d8feb
+ ---> ae4d1608eb44
+Step 22/23 : EXPOSE 8000
+ ---> Running in abea9cf31e30
+ ---> Removed intermediate container abea9cf31e30
+ ---> f86a9e326c66
+Step 23/23 : CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 1 --timeout 180 'app.server:create_app()'"]
+ ---> Running in e2ab0d229e8c
+ ---> Removed intermediate container e2ab0d229e8c
+ ---> c3cb97f0b538
+Successfully built c3cb97f0b538
+Successfully tagged crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0
+The push refers to repository [crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset]
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+18915d37c41d: Waiting
+5947ce226413: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+4172d732b733: Mounted from albert-ba3073/inspectready-profile
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+ab3a2762ba6f: Waiting
+b1dd3d113aab: Mounted from albert-ba3073/inspectready-profile
+9636b28553ca: Mounted from albert-ba3073/inspectready-profile
+18915d37c41d: Mounted from albert-ba3073/inspectready-profile
+5947ce226413: Mounted from albert-ba3073/inspectready-profile
+59a6a90812a2: Mounted from albert-ba3073/inspectready-profile
+041365f923d6: Mounted from albert-ba3073/inspectready-profile
+8236ed7b5746: Mounted from albert-ba3073/inspectready-profile
+968292352b71: Mounted from albert-ba3073/inspectready-profile
+8d82ec0e4d81: Mounted from albert-ba3073/inspectready-profile
+ab3a2762ba6f: Mounted from albert-ba3073/inspectready-profile
+0.1.0: digest: sha256:c3cb97f0b5388926091c1a9c8cdae927ff27d5ee70a4bfaac7c19acaa60424a0 size: 2714
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  107.5kB
+
+Step 1/23 : ARG PYTHON_IMAGE=python:3.11-slim-bookworm
+Step 2/23 : FROM ${PYTHON_IMAGE} AS build
+ ---> ef56ae98435c
+Step 3/23 : ARG DEBIAN_MIRROR=https://deb.debian.org
+ ---> Using cache
+ ---> f4060371e0e4
+Step 4/23 : RUN sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update && apt-get install -y --no-install-recommends build-essential default-libmysqlclient-dev pkg-config && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> c37e6dc5f787
+Step 5/23 : WORKDIR /build
+ ---> Using cache
+ ---> 2e18a3ba09d0
+Step 6/23 : COPY requirements.txt .
+ ---> Using cache
+ ---> 7af22fc29a72
+Step 7/23 : ARG PIP_INDEX_URL=https://pypi.org/simple
+ ---> Using cache
+ ---> 1e26f35c25c4
+Step 8/23 : RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+ ---> Using cache
+ ---> 50034b37d5d3
+Step 9/23 : FROM ${PYTHON_IMAGE}
+ ---> ef56ae98435c
+Step 10/23 : ARG DEBIAN_MIRROR=https://deb.debian.org
+ ---> Using cache
+ ---> f4060371e0e4
+Step 11/23 : RUN sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update && apt-get install -y --no-install-recommends libmariadb3 && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --create-home app
+ ---> Using cache
+ ---> cbcaec5076a5
+Step 12/23 : WORKDIR /workspace
+ ---> Using cache
+ ---> 5a587c853dd4
+Step 13/23 : COPY --from=build /wheels /wheels
+ ---> Using cache
+ ---> 7f81517193f4
+Step 14/23 : RUN pip install --no-index --no-cache-dir /wheels/* && rm -rf /wheels
+ ---> Using cache
+ ---> 283dfdeae9f3
+Step 15/23 : COPY app app
+ ---> Using cache
+ ---> f9fcac5a423a
+Step 16/23 : COPY web web
+ ---> Using cache
+ ---> 51ad87b20f8c
+Step 17/23 : RUN mkdir runtime && chown app:app runtime
+ ---> Using cache
+ ---> 29ce1d98ceb6
+Step 18/23 : USER app
+ ---> Using cache
+ ---> 5bb9e59a99b6
+Step 19/23 : ENV PORT=8000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ ---> Using cache
+ ---> e48cca66d04a
+Step 20/23 : ARG APP_SERVICE=profile
+ ---> Using cache
+ ---> b18bc0520f7c
+Step 21/23 : ENV SERVICE=${APP_SERVICE}
+ ---> Running in 40fe27f03b09
+ ---> Removed intermediate container 40fe27f03b09
+ ---> d39c0a75a6f3
+Step 22/23 : EXPOSE 8000
+ ---> Running in d60f2fd16d20
+ ---> Removed intermediate container d60f2fd16d20
+ ---> e00a4f8f4cf2
+Step 23/23 : CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 1 --timeout 180 'app.server:create_app()'"]
+ ---> Running in b6149ca61671
+ ---> Removed intermediate container b6149ca61671
+ ---> fec9a77dc6a3
+Successfully built fec9a77dc6a3
+Successfully tagged crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0
+The push refers to repository [crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis]
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+5947ce226413: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+8d82ec0e4d81: Waiting
+59a6a90812a2: Waiting
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Waiting
+9636b28553ca: Waiting
+4172d732b733: Waiting
+968292352b71: Waiting
+5947ce226413: Waiting
+ab3a2762ba6f: Waiting
+18915d37c41d: Waiting
+b1dd3d113aab: Mounted from albert-ba3073/inspectready-profile
+9636b28553ca: Waiting
+4172d732b733: Mounted from albert-ba3073/inspectready-profile
+968292352b71: Waiting
+5947ce226413: Mounted from albert-ba3073/inspectready-profile
+8d82ec0e4d81: Waiting
+59a6a90812a2: Mounted from albert-ba3073/inspectready-profile
+041365f923d6: Waiting
+8236ed7b5746: Waiting
+041365f923d6: Mounted from albert-ba3073/inspectready-profile
+8236ed7b5746: Mounted from albert-ba3073/inspectready-profile
+ab3a2762ba6f: Mounted from albert-ba3073/inspectready-profile
+18915d37c41d: Mounted from albert-ba3073/inspectready-profile
+9636b28553ca: Mounted from albert-ba3073/inspectready-profile
+968292352b71: Mounted from albert-ba3073/inspectready-profile
+8d82ec0e4d81: Mounted from albert-ba3073/inspectready-profile
+0.1.0: digest: sha256:fec9a77dc6a326013b2d9f7cd9fef02dfa50a1a5e59a849fa8cd410f6a21489f size: 2714
+PROJECT_IMAGES_PUBLISHED

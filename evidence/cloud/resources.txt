@@ -1,0 +1,25 @@
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                  SELECTOR
+deployment.apps/inspectready-analysis   1/1     1            1           77m   analysis     crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0   app=inspectready-analysis
+deployment.apps/inspectready-dataset    1/1     1            1           77m   dataset      crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0    app=inspectready-dataset
+deployment.apps/inspectready-ingress    1/1     1            1           77m   traefik      public.ecr.aws/docker/library/traefik:v3.3.7                                                            app=inspectready-ingress
+deployment.apps/inspectready-profile    1/1     1            1           77m   profile      crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0    app=inspectready-profile
+
+NAME                            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/inspectready-analysis   ClusterIP   10.43.206.118   <none>        8000/TCP   77m   app=inspectready-analysis
+service/inspectready-dataset    ClusterIP   10.43.117.194   <none>        8000/TCP   77m   app=inspectready-dataset
+service/inspectready-ingress    ClusterIP   10.43.201.15    <none>        8000/TCP   77m   app=inspectready-ingress
+service/inspectready-mysql      ClusterIP   None            <none>        3306/TCP   77m   app=inspectready-mysql
+service/inspectready-profile    ClusterIP   10.43.205.2     <none>        8000/TCP   77m   app=inspectready-profile
+
+NAME                                         READY   STATUS    RESTARTS      AGE     IP           NODE                      NOMINATED NODE   READINESS GATES
+pod/inspectready-analysis-78f996464b-q76b8   1/1     Running   2 (10m ago)   77m     10.42.0.26   izbp119h5m2fh9ou01ztqpz   <none>           <none>
+pod/inspectready-dataset-cdf7c4ddd-zxcnt     1/1     Running   2 (10m ago)   77m     10.42.0.24   izbp119h5m2fh9ou01ztqpz   <none>           <none>
+pod/inspectready-ingress-7bb64b576-mm8dt     1/1     Running   0             7m8s    10.42.0.32   izbp119h5m2fh9ou01ztqpz   <none>           <none>
+pod/inspectready-mysql-0                     1/1     Running   2 (10m ago)   77m     10.42.0.27   izbp119h5m2fh9ou01ztqpz   <none>           <none>
+pod/inspectready-profile-59d4f7744-b5hgm     1/1     Running   0             3m39s   10.42.0.33   izbp119h5m2fh9ou01ztqpz   <none>           <none>
+
+NAME                                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/data-inspectready-mysql-0   Bound    pvc-4648fa5f-ecc0-46ab-a286-f6535d75a090   2Gi        RWO            local-path     <unset>                 77m   Filesystem
+
+NAME                                     CLASS    HOSTS                                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/inspectready   <none>   inspectready.47.111.227.58.sslip.io             80      77m

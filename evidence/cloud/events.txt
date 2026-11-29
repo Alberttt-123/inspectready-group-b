@@ -1,0 +1,125 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                            MESSAGE
+3m38s       Normal    Scheduled               pod/inspectready-profile-59d4f7744-b5hgm          Successfully assigned inspectready/inspectready-profile-59d4f7744-b5hgm to izbp119h5m2fh9ou01ztqpz
+8m42s       Normal    Scheduled               pod/inspectready-ingress-5d8d5bf659-lrnrr         Successfully assigned inspectready/inspectready-ingress-5d8d5bf659-lrnrr to izbp119h5m2fh9ou01ztqpz
+77m         Normal    Scheduled               pod/inspectready-dataset-cdf7c4ddd-zxcnt          Successfully assigned inspectready/inspectready-dataset-cdf7c4ddd-zxcnt to izbp119h5m2fh9ou01ztqpz
+77m         Normal    Scheduled               pod/inspectready-ingress-69f8f448f7-kp8cj         Successfully assigned inspectready/inspectready-ingress-69f8f448f7-kp8cj to izbp119h5m2fh9ou01ztqpz
+77m         Normal    Scheduled               pod/inspectready-analysis-78f996464b-q76b8        Successfully assigned inspectready/inspectready-analysis-78f996464b-q76b8 to izbp119h5m2fh9ou01ztqpz
+7m8s        Normal    Scheduled               pod/inspectready-ingress-7bb64b576-mm8dt          Successfully assigned inspectready/inspectready-ingress-7bb64b576-mm8dt to izbp119h5m2fh9ou01ztqpz
+77m         Normal    Scheduled               pod/inspectready-profile-59d4f7744-9p426          Successfully assigned inspectready/inspectready-profile-59d4f7744-9p426 to izbp119h5m2fh9ou01ztqpz
+76m         Normal    Scheduled               pod/inspectready-mysql-0                          Successfully assigned inspectready/inspectready-mysql-0 to izbp119h5m2fh9ou01ztqpz
+77m         Normal    ScalingReplicaSet       deployment/inspectready-ingress                   Scaled up replica set inspectready-ingress-69f8f448f7 from 0 to 1
+77m         Normal    ScalingReplicaSet       deployment/inspectready-profile                   Scaled up replica set inspectready-profile-59d4f7744 from 0 to 1
+77m         Normal    ScalingReplicaSet       deployment/inspectready-dataset                   Scaled up replica set inspectready-dataset-cdf7c4ddd from 0 to 1
+77m         Normal    ScalingReplicaSet       deployment/inspectready-analysis                  Scaled up replica set inspectready-analysis-78f996464b from 0 to 1
+77m         Normal    Provisioning            persistentvolumeclaim/data-inspectready-mysql-0   External provisioner is provisioning volume for claim "inspectready/data-inspectready-mysql-0"
+77m         Normal    WaitForFirstConsumer    persistentvolumeclaim/data-inspectready-mysql-0   waiting for first consumer to be created before binding
+77m         Normal    SuccessfulCreate        statefulset/inspectready-mysql                    create Pod inspectready-mysql-0 in StatefulSet inspectready-mysql successful
+77m         Normal    SuccessfulCreate        replicaset/inspectready-ingress-69f8f448f7        Created pod: inspectready-ingress-69f8f448f7-kp8cj
+77m         Normal    SuccessfulCreate        statefulset/inspectready-mysql                    create Claim data-inspectready-mysql-0 Pod inspectready-mysql-0 in StatefulSet inspectready-mysql success
+77m         Normal    SuccessfulCreate        replicaset/inspectready-dataset-cdf7c4ddd         Created pod: inspectready-dataset-cdf7c4ddd-zxcnt
+77m         Normal    SuccessfulCreate        replicaset/inspectready-profile-59d4f7744         Created pod: inspectready-profile-59d4f7744-9p426
+77m         Normal    SuccessfulCreate        replicaset/inspectready-analysis-78f996464b       Created pod: inspectready-analysis-78f996464b-q76b8
+77m         Normal    ExternalProvisioning    persistentvolumeclaim/data-inspectready-mysql-0   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+77m         Normal    Created                 pod/inspectready-ingress-69f8f448f7-kp8cj         Created container: traefik
+77m         Normal    Started                 pod/inspectready-ingress-69f8f448f7-kp8cj         Started container traefik
+76m         Normal    ProvisioningSucceeded   persistentvolumeclaim/data-inspectready-mysql-0   Successfully provisioned volume pvc-4648fa5f-ecc0-46ab-a286-f6535d75a090
+76m         Normal    Pulled                  pod/inspectready-mysql-0                          Container image "public.ecr.aws/docker/library/mysql:8.4.7" already present on machine
+76m         Normal    Created                 pod/inspectready-mysql-0                          Created container: mysql
+76m         Normal    Started                 pod/inspectready-mysql-0                          Started container mysql
+76m         Normal    Killing                 pod/inspectready-ingress-69f8f448f7-kp8cj         Container traefik failed liveness probe, will be restarted
+76m         Warning   Failed                  pod/inspectready-analysis-78f996464b-q76b8        Error: ErrImagePull
+76m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Liveness probe failed: Get "http://10.42.0.21:8000/ping": dial tcp 10.42.0.21:8000: connect: connection refused
+76m         Warning   Failed                  pod/inspectready-profile-59d4f7744-9p426          Error: ErrImagePull
+76m         Warning   Failed                  pod/inspectready-analysis-78f996464b-q76b8        Error: ImagePullBackOff
+76m         Normal    BackOff                 pod/inspectready-analysis-78f996464b-q76b8        Back-off pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0"
+76m         Warning   Failed                  pod/inspectready-dataset-cdf7c4ddd-zxcnt          Error: ImagePullBackOff
+76m         Normal    BackOff                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Back-off pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0"
+76m         Normal    BackOff                 pod/inspectready-profile-59d4f7744-9p426          Back-off pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0"
+76m         Warning   Failed                  pod/inspectready-profile-59d4f7744-9p426          Error: ImagePullBackOff
+76m         Normal    Pulling                 pod/inspectready-analysis-78f996464b-q76b8        Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0"
+76m         Normal    Pulling                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0"
+76m         Normal    Pulling                 pod/inspectready-profile-59d4f7744-9p426          Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0"
+76m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Readiness probe failed: Get "http://10.42.0.21:8000/ping": dial tcp 10.42.0.21:8000: connect: connection refused
+76m         Warning   Unhealthy               pod/inspectready-mysql-0                          Startup probe failed: dial tcp 10.42.0.23:3306: connect: connection refused
+76m         Warning   Failed                  pod/inspectready-dataset-cdf7c4ddd-zxcnt          Failed to pull image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0": rpc error: code = NotFound desc = failed to pull and unpack image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0": failed to resolve reference "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0": crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0: not found
+76m         Warning   Failed                  pod/inspectready-dataset-cdf7c4ddd-zxcnt          Error: ErrImagePull
+76m         Warning   Failed                  pod/inspectready-analysis-78f996464b-q76b8        Failed to pull image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0": rpc error: code = NotFound desc = failed to pull and unpack image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0": failed to resolve reference "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0": crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0: not found
+76m         Warning   Failed                  pod/inspectready-profile-59d4f7744-9p426          Failed to pull image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0": rpc error: code = NotFound desc = failed to pull and unpack image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0": failed to resolve reference "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0": crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0: not found
+76m         Normal    Pulled                  pod/inspectready-ingress-69f8f448f7-kp8cj         Container image "public.ecr.aws/docker/library/traefik:v3.3.7" already present on machine
+64m         Normal    Pulling                 pod/inspectready-profile-59d4f7744-9p426          Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0"
+64m         Normal    Started                 pod/inspectready-mysql-0                          Started container mysql
+64m         Normal    Pulled                  pod/inspectready-mysql-0                          Container image "public.ecr.aws/docker/library/mysql:8.4.7" already present on machine
+64m         Normal    Created                 pod/inspectready-mysql-0                          Created container: mysql
+64m         Normal    Pulling                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0"
+64m         Normal    Pulling                 pod/inspectready-analysis-78f996464b-q76b8        Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0"
+64m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Liveness probe failed: Get "http://10.42.0.21:8000/ping": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+63m         Warning   Unhealthy               pod/inspectready-mysql-0                          Startup probe failed: dial tcp 10.42.0.23:3306: connect: connection refused
+63m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Liveness probe failed: Get "http://10.42.0.21:8000/ping": dial tcp 10.42.0.21:8000: connect: connection refused
+63m         Normal    Killing                 pod/inspectready-ingress-69f8f448f7-kp8cj         Container traefik failed liveness probe, will be restarted
+62m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Readiness probe failed: Get "http://10.42.0.21:8000/ping": dial tcp 10.42.0.21:8000: connect: connection refused (Client.Timeout exceeded while awaiting headers)
+62m         Warning   Unhealthy               pod/inspectready-mysql-0                          Liveness probe failed: dial tcp 10.42.0.23:3306: i/o timeout
+62m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Readiness probe failed: Get "http://10.42.0.21:8000/ping": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+62m         Warning   Unhealthy               pod/inspectready-mysql-0                          Readiness probe failed: dial tcp 10.42.0.23:3306: i/o timeout
+62m         Normal    Pulled                  pod/inspectready-ingress-69f8f448f7-kp8cj         Container image "public.ecr.aws/docker/library/traefik:v3.3.7" already present on machine
+62m         Normal    Started                 pod/inspectready-ingress-69f8f448f7-kp8cj         Started container traefik
+62m         Normal    Created                 pod/inspectready-ingress-69f8f448f7-kp8cj         Created container: traefik
+62m         Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Readiness probe failed: Get "http://10.42.0.21:8000/ping": dial tcp 10.42.0.21:8000: connect: connection refused
+10m         Normal    SandboxChanged          pod/inspectready-dataset-cdf7c4ddd-zxcnt          Pod sandbox changed, it will be killed and re-created.
+10m         Normal    SandboxChanged          pod/inspectready-analysis-78f996464b-q76b8        Pod sandbox changed, it will be killed and re-created.
+10m         Warning   FailedMount             pod/inspectready-ingress-69f8f448f7-kp8cj         MountVolume.SetUp failed for volume "kube-api-access-2tpb2" : object "inspectready"/"kube-root-ca.crt" not registered
+10m         Normal    SandboxChanged          pod/inspectready-mysql-0                          Pod sandbox changed, it will be killed and re-created.
+10m         Normal    SandboxChanged          pod/inspectready-profile-59d4f7744-9p426          Pod sandbox changed, it will be killed and re-created.
+10m         Normal    SandboxChanged          pod/inspectready-ingress-69f8f448f7-kp8cj         Pod sandbox changed, it will be killed and re-created.
+10m         Normal    Pulling                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0"
+10m         Normal    Pulling                 pod/inspectready-analysis-78f996464b-q76b8        Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0"
+10m         Normal    Pulled                  pod/inspectready-mysql-0                          Container image "public.ecr.aws/docker/library/mysql:8.4.7" already present on machine
+10m         Normal    Created                 pod/inspectready-mysql-0                          Created container: mysql
+10m         Normal    Pulling                 pod/inspectready-profile-59d4f7744-9p426          Pulling image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0"
+10m         Normal    Started                 pod/inspectready-mysql-0                          Started container mysql
+10m         Normal    Pulled                  pod/inspectready-analysis-78f996464b-q76b8        Successfully pulled image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0" in 10.514s (10.514s including waiting). Image size: 243363322 bytes.
+10m         Normal    Pulled                  pod/inspectready-profile-59d4f7744-9p426          Successfully pulled image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0" in 10.142s (10.142s including waiting). Image size: 243363320 bytes.
+10m         Normal    Pulled                  pod/inspectready-dataset-cdf7c4ddd-zxcnt          Successfully pulled image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0" in 10.574s (10.574s including waiting). Image size: 243363319 bytes.
+10m         Warning   Unhealthy               pod/inspectready-profile-59d4f7744-9p426          Startup probe failed: Get "http://10.42.0.29:8000/health": read tcp 10.42.0.1:41870->10.42.0.29:8000: read: connection reset by peer
+10m         Warning   Unhealthy               pod/inspectready-dataset-cdf7c4ddd-zxcnt          Startup probe failed: Get "http://10.42.0.24:8000/health": dial tcp 10.42.0.24:8000: connect: connection refused
+10m         Warning   Unhealthy               pod/inspectready-mysql-0                          Startup probe failed: dial tcp 10.42.0.27:3306: connect: connection refused
+10m         Warning   Unhealthy               pod/inspectready-profile-59d4f7744-9p426          Startup probe failed: Get "http://10.42.0.29:8000/health": dial tcp 10.42.0.29:8000: connect: connection refused
+10m         Warning   Unhealthy               pod/inspectready-analysis-78f996464b-q76b8        Startup probe failed: Get "http://10.42.0.26:8000/health": dial tcp 10.42.0.26:8000: connect: connection refused
+10m         Warning   BackOff                 pod/inspectready-profile-59d4f7744-9p426          Back-off restarting failed container profile in pod inspectready-profile-59d4f7744-9p426_inspectready(49362949-9795-4868-9f35-727a3447474d)
+10m         Warning   BackOff                 pod/inspectready-analysis-78f996464b-q76b8        Back-off restarting failed container analysis in pod inspectready-analysis-78f996464b-q76b8_inspectready(390c55d5-1787-4616-9934-f7147eef06b1)
+10m         Warning   BackOff                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Back-off restarting failed container dataset in pod inspectready-dataset-cdf7c4ddd-zxcnt_inspectready(380062a9-7352-4ab1-87c8-31a32d2e336d)
+10m         Normal    Created                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Created container: dataset
+10m         Normal    Started                 pod/inspectready-dataset-cdf7c4ddd-zxcnt          Started container dataset
+10m         Normal    Pulled                  pod/inspectready-dataset-cdf7c4ddd-zxcnt          Container image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-dataset:0.1.0" already present on machine
+9m57s       Normal    Created                 pod/inspectready-profile-59d4f7744-9p426          Created container: profile
+9m57s       Normal    Pulled                  pod/inspectready-profile-59d4f7744-9p426          Container image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0" already present on machine
+9m57s       Normal    Started                 pod/inspectready-profile-59d4f7744-9p426          Started container profile
+9m54s       Normal    Pulled                  pod/inspectready-analysis-78f996464b-q76b8        Container image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-analysis:0.1.0" already present on machine
+9m54s       Normal    Created                 pod/inspectready-analysis-78f996464b-q76b8        Created container: analysis
+9m54s       Normal    Started                 pod/inspectready-analysis-78f996464b-q76b8        Started container analysis
+9m7s        Normal    Killing                 pod/inspectready-ingress-69f8f448f7-kp8cj         Container traefik failed liveness probe, will be restarted
+9m7s        Normal    Pulled                  pod/inspectready-ingress-69f8f448f7-kp8cj         Container image "public.ecr.aws/docker/library/traefik:v3.3.7" already present on machine
+9m7s        Normal    Created                 pod/inspectready-ingress-69f8f448f7-kp8cj         Created container: traefik
+9m7s        Normal    Started                 pod/inspectready-ingress-69f8f448f7-kp8cj         Started container traefik
+8m47s       Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Liveness probe failed: Get "http://10.42.0.30:8000/ping": dial tcp 10.42.0.30:8000: connect: connection refused
+8m45s       Warning   Unhealthy               pod/inspectready-ingress-69f8f448f7-kp8cj         Readiness probe failed: Get "http://10.42.0.30:8000/ping": dial tcp 10.42.0.30:8000: connect: connection refused
+8m42s       Normal    ScalingReplicaSet       deployment/inspectready-ingress                   Scaled up replica set inspectready-ingress-5d8d5bf659 from 0 to 1
+8m42s       Normal    SuccessfulCreate        replicaset/inspectready-ingress-5d8d5bf659        Created pod: inspectready-ingress-5d8d5bf659-lrnrr
+8m41s       Normal    Started                 pod/inspectready-ingress-5d8d5bf659-lrnrr         Started container traefik
+8m41s       Normal    Created                 pod/inspectready-ingress-5d8d5bf659-lrnrr         Created container: traefik
+8m41s       Normal    Pulled                  pod/inspectready-ingress-5d8d5bf659-lrnrr         Container image "public.ecr.aws/docker/library/traefik:v3.3.7" already present on machine
+8m37s       Normal    Killing                 pod/inspectready-ingress-69f8f448f7-kp8cj         Stopping container traefik
+8m37s       Normal    ScalingReplicaSet       deployment/inspectready-ingress                   Scaled down replica set inspectready-ingress-69f8f448f7 from 1 to 0
+8m37s       Normal    SuccessfulDelete        replicaset/inspectready-ingress-69f8f448f7        Deleted pod: inspectready-ingress-69f8f448f7-kp8cj
+7m8s        Normal    ScalingReplicaSet       deployment/inspectready-ingress                   Scaled up replica set inspectready-ingress-7bb64b576 from 0 to 1
+7m8s        Normal    SuccessfulCreate        replicaset/inspectready-ingress-7bb64b576         Created pod: inspectready-ingress-7bb64b576-mm8dt
+7m7s        Normal    Started                 pod/inspectready-ingress-7bb64b576-mm8dt          Started container traefik
+7m7s        Normal    Created                 pod/inspectready-ingress-7bb64b576-mm8dt          Created container: traefik
+7m7s        Normal    Pulled                  pod/inspectready-ingress-7bb64b576-mm8dt          Container image "public.ecr.aws/docker/library/traefik:v3.3.7" already present on machine
+7m2s        Normal    Killing                 pod/inspectready-ingress-5d8d5bf659-lrnrr         Stopping container traefik
+7m2s        Normal    SuccessfulDelete        replicaset/inspectready-ingress-5d8d5bf659        Deleted pod: inspectready-ingress-5d8d5bf659-lrnrr
+7m2s        Normal    ScalingReplicaSet       deployment/inspectready-ingress                   Scaled down replica set inspectready-ingress-5d8d5bf659 from 1 to 0
+3m39s       Normal    Killing                 pod/inspectready-profile-59d4f7744-9p426          Stopping container profile
+3m39s       Normal    SuccessfulCreate        replicaset/inspectready-profile-59d4f7744         Created pod: inspectready-profile-59d4f7744-b5hgm
+3m38s       Normal    Pulled                  pod/inspectready-profile-59d4f7744-b5hgm          Container image "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-profile:0.1.0" already present on machine
+3m38s       Normal    Created                 pod/inspectready-profile-59d4f7744-b5hgm          Created container: profile
+3m38s       Normal    Started                 pod/inspectready-profile-59d4f7744-b5hgm          Started container profile

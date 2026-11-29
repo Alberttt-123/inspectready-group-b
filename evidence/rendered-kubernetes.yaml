@@ -1,0 +1,306 @@
+---
+# Source: inspectready/templates/mysql.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inspectready-mysql-init
+data:
+  01-databases.sh: |
+    #!/bin/bash
+    set -eu
+    # Only hex generated passwords are accepted; SQL interpolation is constrained.
+    for pw in "$PROFILE_PASSWORD" "$DATASET_PASSWORD" "$ANALYSIS_PASSWORD"; do
+      [[ "$pw" =~ ^[a-f0-9]{48}$ ]] || { echo 'Use scripts/create_secrets.py'; exit 1; }
+    done
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=socket -uroot <<SQL
+    CREATE DATABASE IF NOT EXISTS profile_db CHARACTER SET utf8mb4;
+    CREATE DATABASE IF NOT EXISTS dataset_db CHARACTER SET utf8mb4;
+    CREATE DATABASE IF NOT EXISTS analysis_db CHARACTER SET utf8mb4;
+    CREATE USER IF NOT EXISTS 'profile_user'@'%' IDENTIFIED BY '$PROFILE_PASSWORD';
+    CREATE USER IF NOT EXISTS 'dataset_user'@'%' IDENTIFIED BY '$DATASET_PASSWORD';
+    CREATE USER IF NOT EXISTS 'analysis_user'@'%' IDENTIFIED BY '$ANALYSIS_PASSWORD';
+    GRANT ALL ON profile_db.* TO 'profile_user'@'%';
+    GRANT ALL ON dataset_db.* TO 'dataset_user'@'%';
+    GRANT ALL ON analysis_db.* TO 'analysis_user'@'%';
+    SQL
+---
+# Source: inspectready/templates/apps.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: inspectready-profile
+spec:
+  selector: {app: "inspectready-profile"}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+# Source: inspectready/templates/apps.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: inspectready-dataset
+spec:
+  selector: {app: "inspectready-dataset"}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+# Source: inspectready/templates/apps.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: inspectready-analysis
+spec:
+  selector: {app: "inspectready-analysis"}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+# Source: inspectready/templates/mysql.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: inspectready-mysql
+spec:
+  clusterIP: None
+  selector: {app: "inspectready-mysql"}
+  ports: [{port: 3306, targetPort: 3306}]
+---
+# Source: inspectready/templates/apps.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inspectready-profile
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: "inspectready-profile"}
+  template:
+    metadata:
+      labels: {app: "inspectready-profile"}
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-pull
+      containers:
+        - name: profile
+          image: "YOUR_REGISTRY.azurecr.io/inspectready-profile:0.1.0"
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: SERVICE, value: "profile"}
+            - {name: DATA_DIR, value: /tmp/runtime}
+            - {name: DB_ENGINE, value: mysql}
+            - {name: DB_HOST, value: "inspectready-mysql"}
+            - {name: DB_NAME, value: "profile_db"}
+            - {name: DB_USER, value: "profile_user"}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: "profile-password"}
+            - name: INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: internal-token}
+            - {name: DATASET_URL, value: "http://inspectready-dataset:8000"}
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: "1", memory: 192Mi}
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /live, port: 8000}
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+            runAsNonRoot: true
+            runAsUser: 10001
+---
+# Source: inspectready/templates/apps.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inspectready-dataset
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: "inspectready-dataset"}
+  template:
+    metadata:
+      labels: {app: "inspectready-dataset"}
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-pull
+      containers:
+        - name: dataset
+          image: "YOUR_REGISTRY.azurecr.io/inspectready-dataset:0.1.0"
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: SERVICE, value: "dataset"}
+            - {name: DATA_DIR, value: /tmp/runtime}
+            - {name: DB_ENGINE, value: mysql}
+            - {name: DB_HOST, value: "inspectready-mysql"}
+            - {name: DB_NAME, value: "dataset_db"}
+            - {name: DB_USER, value: "dataset_user"}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: "dataset-password"}
+            - name: INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: internal-token}
+            - {name: DATASET_URL, value: "http://inspectready-dataset:8000"}
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /live, port: 8000}
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+            runAsNonRoot: true
+            runAsUser: 10001
+---
+# Source: inspectready/templates/apps.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inspectready-analysis
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: "inspectready-analysis"}
+  template:
+    metadata:
+      labels: {app: "inspectready-analysis"}
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-pull
+      containers:
+        - name: analysis
+          image: "YOUR_REGISTRY.azurecr.io/inspectready-analysis:0.1.0"
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: SERVICE, value: "analysis"}
+            - {name: DATA_DIR, value: /tmp/runtime}
+            - {name: DB_ENGINE, value: mysql}
+            - {name: DB_HOST, value: "inspectready-mysql"}
+            - {name: DB_NAME, value: "analysis_db"}
+            - {name: DB_USER, value: "analysis_user"}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: "analysis-password"}
+            - name: INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: internal-token}
+            - {name: DATASET_URL, value: "http://inspectready-dataset:8000"}
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /live, port: 8000}
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+            runAsNonRoot: true
+            runAsUser: 10001
+---
+# Source: inspectready/templates/mysql.yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: inspectready-mysql
+spec:
+  serviceName: inspectready-mysql
+  replicas: 1
+  selector:
+    matchLabels: {app: "inspectready-mysql"}
+  template:
+    metadata:
+      labels: {app: "inspectready-mysql"}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: mysql
+          image: "mysql:8.4.7"
+          args: ["--innodb-buffer-pool-size=128M", "--max-connections=30", "--max-allowed-packet=64M", "--performance-schema=OFF"]
+          ports: [{containerPort: 3306}]
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: mysql-root-password}
+            - name: PROFILE_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: "profile-password"}
+            - name: DATASET_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: "dataset-password"}
+            - name: ANALYSIS_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: inspectready-secrets, key: "analysis-password"}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/mysql}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d}
+          startupProbe:
+            tcpSocket: {port: 3306}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket: {port: 3306}
+          livenessProbe:
+            tcpSocket: {port: 3306}
+            initialDelaySeconds: 60
+      volumes:
+        - name: init
+          configMap: {name: "inspectready-mysql-init"}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: {storage: 2Gi}
+---
+# Source: inspectready/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: inspectready
+spec:
+  ingressClassName: traefik
+  rules:
+    - 
+      http:
+        paths:
+          - path: /api/datasets
+            pathType: Prefix
+            backend:
+              service: {name: "inspectready-dataset", port: {number: 8000}}
+          - path: /api/analyses
+            pathType: Prefix
+            backend:
+              service: {name: "inspectready-analysis", port: {number: 8000}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: "inspectready-profile", port: {number: 8000}}

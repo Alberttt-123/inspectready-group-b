@@ -1,0 +1,19 @@
+# Set images to three separately tagged images in your ACR.
+images:
+  profile: YOUR_REGISTRY.azurecr.io/inspectready-profile:0.1.0
+  dataset: YOUR_REGISTRY.azurecr.io/inspectready-dataset:0.1.0
+  analysis: YOUR_REGISTRY.azurecr.io/inspectready-analysis:0.1.0
+imagePullSecret: acr-pull
+existingSecret: inspectready-secrets
+mysql:
+  image: mysql:8.4.7
+  storage: 2Gi
+ingress:
+  enabled: true
+  className: traefik
+  # Empty host allows IP access. Set a public hostname for DNS task evidence.
+  host: ""
+
+controller:
+  enabled: false
+  image: public.ecr.aws/docker/library/traefik:v3.3.7

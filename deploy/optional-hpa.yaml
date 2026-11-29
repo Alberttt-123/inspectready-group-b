@@ -1,0 +1,15 @@
+# Optional; requires metrics-server and sufficient spare memory. Not HA evidence.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: inspectready-analysis
+  namespace: inspectready
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: inspectready-analysis}
+  minReplicas: 1
+  maxReplicas: 2
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

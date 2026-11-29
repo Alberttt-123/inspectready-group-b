@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-mysql-init
+data:
+  01-databases.sh: |
+    #!/bin/bash
+    set -eu
+    # Only hex generated passwords are accepted; SQL interpolation is constrained.
+    for pw in "$PROFILE_PASSWORD" "$DATASET_PASSWORD" "$ANALYSIS_PASSWORD"; do
+      [[ "$pw" =~ ^[a-f0-9]{48}$ ]] || { echo 'Use scripts/create_secrets.py'; exit 1; }
+    done
+    MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=socket -uroot <<SQL
+    CREATE DATABASE IF NOT EXISTS profile_db CHARACTER SET utf8mb4;
+    CREATE DATABASE IF NOT EXISTS dataset_db CHARACTER SET utf8mb4;
+    CREATE DATABASE IF NOT EXISTS analysis_db CHARACTER SET utf8mb4;
+    CREATE USER IF NOT EXISTS 'profile_user'@'%' IDENTIFIED BY '$PROFILE_PASSWORD';
+    CREATE USER IF NOT EXISTS 'dataset_user'@'%' IDENTIFIED BY '$DATASET_PASSWORD';
+    CREATE USER IF NOT EXISTS 'analysis_user'@'%' IDENTIFIED BY '$ANALYSIS_PASSWORD';
+    GRANT ALL ON profile_db.* TO 'profile_user'@'%';
+    GRANT ALL ON dataset_db.* TO 'dataset_user'@'%';
+    GRANT ALL ON analysis_db.* TO 'analysis_user'@'%';
+    SQL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-mysql
+spec:
+  clusterIP: None
+  selector: {app: "{{ .Release.Name }}-mysql"}
+  ports: [{port: 3306, targetPort: 3306}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Release.Name }}-mysql
+spec:
+  serviceName: {{ .Release.Name }}-mysql
+  replicas: 1
+  selector:
+    matchLabels: {app: "{{ .Release.Name }}-mysql"}
+  template:
+    metadata:
+      labels: {app: "{{ .Release.Name }}-mysql"}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: mysql
+          image: {{ .Values.mysql.image | quote }}
+          args: ["--innodb-buffer-pool-size=128M", "--max-connections=30", "--max-allowed-packet=64M", "--performance-schema=OFF"]
+          ports: [{containerPort: 3306}]
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ .Values.existingSecret }}, key: mysql-root-password}
+            {{- range $svc := list "profile" "dataset" "analysis" }}
+            - name: {{ $svc | upper }}_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ $.Values.existingSecret }}, key: "{{ $svc }}-password"}
+            {{- end }}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/mysql}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d}
+          startupProbe:
+            tcpSocket: {port: 3306}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket: {port: 3306}
+          livenessProbe:
+            tcpSocket: {port: 3306}
+            initialDelaySeconds: 60
+      volumes:
+        - name: init
+          configMap: {name: "{{ .Release.Name }}-mysql-init"}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: {storage: {{ .Values.mysql.storage }}}
