@@ -1,0 +1,28 @@
+{
+  "analysis_id": "0ded20bcdb084420a19dc747bcf45d52",
+  "provider": "DeepSeek official",
+  "model": "deepseek-flash",
+  "generation_http_status": 200,
+  "suggestions": [
+    {
+      "completion_criteria": "An operations supervisor has approved a written store list with a brief selection reason per store, and completed standard inspection checklists exist for each visited store. An unapproved plan alone does not count.",
+      "description": "Have an operations supervisor select and approve a small set of currently active stores using current records and existing inspection priorities, then arrange standard-checklist visits. Do not use the historical ranking as a dispatch list; the retrospective review budget describes past events, not a live quota, and its 10% failure capture applies only to that reported budget, while the ROC AUC is not specific to it. Treat historical results as weak context, not proof of current food safety conditions.",
+      "title": "Run an on-site inspection pilot for active stores"
+    }
+  ],
+  "generation_created_no_task": true,
+  "explicit_demo_submission_http_status": 201,
+  "saved_task": {
+    "analysis_id": "0ded20bcdb084420a19dc747bcf45d52",
+    "assignee": "Demo reviewer (technical check only)",
+    "completion_criteria": "An operations supervisor has approved a written store list with a brief selection reason per store, and completed standard inspection checklists exist for each visited store. An unapproved plan alone does not count.",
+    "created_at": "2026-11-29T17:45:06.838590+00:00",
+    "description": "Have an operations supervisor select and approve a small set of currently active stores using current records and existing inspection priorities, then arrange standard-checklist visits. Do not use the historical ranking as a dispatch list; the retrospective review budget describes past events, not a live quota, and its 10% failure capture applies only to that reported budget, while the ROC AUC is not specific to it. Treat historical results as weak context, not proof of current food safety conditions. Technical verification only; do not execute visits from this demo record.",
+    "due_date": "2026-12-03",
+    "id": "9149cb2512f14bee87c1f68ab64a6e8a",
+    "status": "open",
+    "title": "[DEMO validation] Run an on-site inspection pilot for active stores"
+  },
+  "report_linked_retrieval_passed": true,
+  "validation_note": "Actual cloud provider output. Explicitly labelled technical demo submission, not manager approval or proof of site visits."
+}

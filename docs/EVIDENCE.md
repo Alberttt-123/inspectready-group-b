@@ -1,6 +1,6 @@
 ## 30 November extension evidence
 
-Four application services, Helm revision 5 and all four DB accounts are recorded in `evidence/cloud/actions-release-final.json`. Task persistence and the visible failed provider request are recorded in `evidence/actions-cloud.json`. Live AI generation is pending valid credentials; original screenshots show the earlier three-service baseline.
+Four application services, Helm revision 7 and all four DB accounts are recorded in `evidence/cloud/actions-release-final.json`. Task persistence and the visible failed provider request are recorded in `evidence/actions-cloud.json`. Real DeepSeek Flash generation and explicit demo saving/retrieval are recorded in `evidence/actions-provider-success.json`; original screenshots show the earlier three-service baseline.
 
 # Executed evidence index
 

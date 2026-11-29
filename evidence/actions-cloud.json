@@ -19,5 +19,6 @@
     "error": "DeepSeek rejected the configured credentials."
   },
   "generation_creates_no_task": true,
-  "provider_usage_hidden_from_tasks": true
+  "provider_usage_hidden_from_tasks": true,
+  "phase": "Historical integration validation before valid Word credential; see actions-provider-success.json for final provider success"
 }

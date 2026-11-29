@@ -22,6 +22,10 @@ Return only a JSON object with this exact shape:
 Return one to three suggestions. Each suggestion must contain exactly those
 three non-empty string fields. The maximum lengths are 120 characters for
 title, 800 for description, and 500 for completion_criteria.
+Aim well below these limits: use a title under 80 characters, a description
+under 450 characters and completion_criteria under 250 characters. Write one
+or two short sentences per field. Do not restate every metric or repeat the
+full background; include only the operational action and essential scope.
 
 Lead with one actionable task: arrange a small on-site inspection pilot for
 active stores. Ask an operations supervisor to select and approve the stores
@@ -122,7 +126,7 @@ def _parse_suggestions(response):
 
 def generate_suggestions(report):
     api_key = os.getenv('DEEPSEEK_API_KEY', '').strip()
-    model = os.getenv('DEEPSEEK_MODEL', 'deepseek-chat').strip()
+    model = os.getenv('DEEPSEEK_MODEL', 'deepseek-flash').strip()
     if not api_key or not model:
         raise ServiceUnavailable('DeepSeek suggestions are not configured.')
 
@@ -149,6 +153,7 @@ def generate_suggestions(report):
             })},
         ],
         'response_format': {'type': 'json_object'},
+        'thinking': {'type': 'disabled'},
         'max_tokens': 1200,
         'stream': False,
     }

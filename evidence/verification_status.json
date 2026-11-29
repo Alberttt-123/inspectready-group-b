@@ -9,7 +9,7 @@
   "helm": "3.17.3 lint passed; four app Deployments, ingress Deployment, MySQL StatefulSet",
   "javascript": "node --check passed",
   "docker_build": "passed on ECS; standalone Profile health/profile save passed; evidence/cloud",
-  "cloud_deployment": "Helm revision 5 deployed; four app Deployments plus ingress Ready; MySQL Ready; Actions DB Job completed",
+  "cloud_deployment": "Helm revision 7 deployed; four app Deployments plus ingress Ready; MySQL Ready; Actions DB Job completed",
   "mysql_migration": "passed: one actual SQLite Profile record migrated and verified",
   "hpa_dns": "HPA not executed; DNS and public HTTP passed (see dns_and_public_http)",
   "source_verification": {
@@ -17,7 +17,7 @@
     "matches_bundled_sha256": true
   },
   "helm_host_variant": "rendered with hostname and without imagePullSecret; YAML parsed",
-  "registry_push": "four service-specific Alibaba ACR repos; original apps tag 0.2.0, Actions tag 0.2.1",
+  "registry_push": "four service-specific Alibaba ACR repos; original apps tag 0.2.0, Actions tag 0.2.3",
   "cloud_cleanup": "not requested; cluster enabled/active on upgraded 8 GiB instance",
   "db_ownership": "all four accounts verified: own DB permitted, other three denied",
   "pod_recovery": "passed: replacement Profile pod preserved data",
@@ -39,10 +39,11 @@
   "baseline_date": "2026-11-29",
   "actions_extension": {
     "tasks": "passed: creation, report filter, date validation, retained after Actions Pod replacement",
-    "provider": "official DeepSeek rejected configured credentials; live generation unverified",
+    "provider": "passed: official DeepSeek Flash generated real validated drafts HTTP 200; explicit demo task saved HTTP 201 and retrieved; no automatic save",
     "evidence": [
       "actions-cloud.json",
-      "cloud/actions-release-final.json"
+      "cloud/actions-release-final.json",
+      "actions-provider-success.json"
     ],
     "quota": "40 attempts per UTC day persisted in DB; single worker/replica"
   }

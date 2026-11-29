@@ -2,7 +2,7 @@
 
 ## Corrective Actions update on 30 November 2026
 
-Four application services are now deployed. See [Actions deployment and verification](docs/ACTIONS_EXTENSION.md). Twelve tests pass. Human-reviewed task persistence works in the cloud; the supplied provider credential returned 401 at the official DeepSeek endpoint, so successful live AI generation is pending provider configuration. Historical status and screenshots below describe the original baseline.
+Four application services are now deployed. See [Actions deployment and verification](docs/ACTIONS_EXTENSION.md). Twelve tests pass. Real DeepSeek Flash generation and explicit demo task saving/retrieval passed in the cloud. Credentials remain outside the repository. Historical status and screenshots below describe the original baseline.
 
 
 BA3073 cloud Business Analytics Platform: retrospective restaurant inspection preparation and corrective-action insights.

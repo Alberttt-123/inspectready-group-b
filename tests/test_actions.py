@@ -1,7 +1,7 @@
 import os, tempfile, unittest
 from unittest.mock import patch, Mock
 from app.server import create_app
-from app.deepseek_suggestions import _parse_suggestions, _report_summary
+from app.deepseek_suggestions import _parse_suggestions, _report_summary, generate_suggestions
 from werkzeug.exceptions import BadGateway
 
 ID='a'*32
@@ -32,6 +32,14 @@ class ActionsTests(unittest.TestCase):
         self.assertEqual(set(_report_summary(REPORT)),{'budget_percent','model_fail_capture','risk_baseline_fail_capture','roc_auc'})
         bad={'result':{'metrics':{**REPORT['result']['metrics'],'roc_auc':float('nan')}}}
         with self.assertRaises(BadGateway):_report_summary(bad)
+        reply=Mock(status_code=200)
+        reply.json.return_value={'choices':[{'finish_reason':'stop','message':{'content':'{"suggestions":[{"title":"Review","description":"Check current records","completion_criteria":"Approved scope"}]}'}}]}
+        with patch.dict(os.environ,{'DEEPSEEK_API_KEY':'test-placeholder','DEEPSEEK_MODEL':'deepseek-flash'}), patch('app.deepseek_suggestions.requests.post',return_value=reply) as post:
+            generate_suggestions(REPORT)
+        payload=post.call_args.kwargs['json']
+        self.assertNotIn('must not leave server',str(payload))
+        self.assertEqual(payload['thinking'],{'type':'disabled'})
+        self.assertFalse(post.call_args.kwargs['allow_redirects'])
     def test_provider_response_validation(self):
         r=Mock();r.json.return_value={'choices':[{'finish_reason':'stop','message':{'content':'{"suggestions":[{"title":"Review","description":"Inspect current records","completion_criteria":"Approved review"}]}'}}]}
         self.assertEqual(len(_parse_suggestions(r)),1)

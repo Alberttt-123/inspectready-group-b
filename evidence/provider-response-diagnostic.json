@@ -1,0 +1,33 @@
+{
+  "http_status": 200,
+  "finish_reason": "stop",
+  "content_length": 1894,
+  "model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 644,
+    "completion_tokens": 355,
+    "total_tokens": 999,
+    "prompt_tokens_details": {
+      "cached_tokens": 510
+    },
+    "prompt_cache_hit_tokens": 510,
+    "prompt_cache_miss_tokens": 134
+  },
+  "top_level_keys": [
+    "suggestions"
+  ],
+  "suggestion_fields_lengths": [
+    {
+      "title": 68,
+      "description": 959,
+      "completion_criteria": 223
+    },
+    {
+      "title": 64,
+      "description": 266,
+      "completion_criteria": 187
+    }
+  ],
+  "validation": "BadGateway",
+  "cause": "Invalid suggestion text."
+}

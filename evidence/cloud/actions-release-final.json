@@ -1,11 +1,11 @@
 {
-  "captured_at": "2026-11-29T17:33:10.234324+00:00",
+  "captured_at": "2026-11-29T17:45:33.964725+00:00",
   "helm": [
     {
       "name": "inspectready",
       "namespace": "inspectready",
-      "revision": "5",
-      "updated": "2026-11-30 01:28:23.89541222 +0800 CST",
+      "revision": "7",
+      "updated": "2026-11-30 01:44:34.896393927 +0800 CST",
       "status": "deployed",
       "chart": "inspectready-0.1.0",
       "app_version": "0.1.0"
@@ -16,7 +16,7 @@
       "name": "inspectready-actions",
       "ready_replicas": 1,
       "images": [
-        "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-actions:0.2.1"
+        "crpi-f6e3vo2fwbqccyno.cn-guangzhou.personal.cr.aliyuncs.com/albert-ba3073/inspectready-actions:0.2.3"
       ]
     },
     {
